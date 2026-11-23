@@ -49,6 +49,11 @@ are yours to set and the engine ignores them.
 The engine requires `auto_load` and `entry_point`; a volume missing either can stop the game on load. Packing validates
 the effective header before writing, including values supplied through a configuration file.
 
+The engine drops spaces outside quotes and cuts a line at a `;` or `//` comment, so quote a value that holds them, as in
+`creator="My Mod"`. Packing refuses an entry the engine would read differently, such as `creator=My Mod`, which it would
+read as `MyMod`, and says what it would read instead. It also refuses a quote left open and a key named twice, including
+two spellings that differ only in case.
+
 ### Choose what to pack
 
 Without selection options, the command packs the whole source directory. Use a configuration file when the selection is
