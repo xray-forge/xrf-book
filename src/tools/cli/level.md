@@ -46,7 +46,7 @@ declaration the level compiler does not write, a sector or portal naming nothing
 It also checks the AI map, `level.ai`, as the SDK's `xrAI -verify` does. A node linked to itself fails the level. A link
 with no link back, and a part of the map no link reaches, are warnings that leave it passing: GSC shipped every
 single-player level with one-way links. The warnings give their counts and the first nodes' positions; the JSON report
-counts the map in `aiCensus`. A level without `level.ai`, as a multiplayer one may be, skips these checks.
+counts the map in `aiStats`. A level without `level.ai`, as a multiplayer one may be, skips these checks.
 
 Measure the level's textures as albedo, the colour a surface reflects:
 

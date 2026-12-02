@@ -59,8 +59,8 @@ The report is an envelope around a command-specific `result`:
 
 Verification commands share one shape inside `result`: an overall `status` and a `checks` list. Each check is
 `{ id, status, duration, findings }`, and each finding is `{ ruleId, severity, subject, message }`. A check's `duration`
-is `null` when the check did not time itself. A command adds its own fields beside them, such as a census of what it
-read.
+is `null` when the check did not time itself. A command adds its own fields beside them, such as `stats` counting what
+it read.
 
 A finding's `severity` says what it costs: a `failure` fails its check, a `warning` is something the game works around
 and fails the check only under `--strict`. A strict run keeps each finding's severity and changes only the verdicts, so
