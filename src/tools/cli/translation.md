@@ -150,7 +150,7 @@ Verify also checks what the game would refuse or show wrong, and fails with exit
   loads tables in parallel.
 - `translations.collision`: two sources that build to one table.
 
-The report's `result` holds `checkedTranslations`, `missingTranslations`, `engineProblems`, `languages`, `status`, and
+The report's `result` holds `checkedTranslations`, `missingTranslations`, `engineFindings`, `languages`, `status`, and
 `checks`. The `translations` check carries one `translations.missing` finding per missing id. The `translations.engine`
 check carries the game problems. `languages` holds a summary row per file and language. A missing translation is a
 `warning` finding and a game problem a `failure`, so `status` is `failed` when a problem is found, and with `--strict`
