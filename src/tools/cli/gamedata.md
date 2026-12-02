@@ -156,7 +156,7 @@ Findings carry a stable rule identifier. These groups expose the following rules
     `misc\simulation.ltx` starts a new game with, those a smart terrain's `spawn_squads` names, and those a condlist's
     `create_squad` effect names; each places the stalker and trader sections its `npc` and `npc_random` list, with their
     `character_profile` or `default`. Start positions are read as the game reads them: `[start_position_<level>]` for
-    each level of the root spawn's game graph in id order, stopping at the first level with none, so the sections
+    each level of the game spawn's game graph in id order, stopping at the first level with none, so the sections
     vanilla keeps for its test levels are not read.
   - `dialog.squad-missing`: a squad a config spawns that no section declares, or an NPC section a spawned squad lists
     that no section declares; the game stops when it creates either. An NPC section that only squads nothing in the

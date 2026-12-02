@@ -6,7 +6,7 @@
 
 ## `xrf-cli spawn build`
 
-Build a root spawn from a gamedata root's levels, as SDK 0.7's xrAI -s does: each level's level.ai, level.spawn and
+Build a game spawn from a gamedata root's levels, as SDK 0.7's xrAI -s does: each level's level.ai, level.spawn and
 level.game into one spawn with the game graph, its cross tables, the entities, artefact points and patrols. The same
 levels give the same file
 
@@ -40,7 +40,7 @@ xrf-cli spawn info [OPTIONS] <path>
 
 | Option            | Required | Default | Description                                                          |
 | ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to a root spawn such as all.spawn, or to a level's level.spawn  |
+| `<path>`          | yes      |         | Path to a game spawn such as all.spawn, or to a level's level.spawn  |
 | `-s, --silent`    |          |         | Turn off logging                                                     |
 | `-v, --verbose`   |          |         | Turn on verbose logging                                              |
 | `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |

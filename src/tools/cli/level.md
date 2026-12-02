@@ -144,14 +144,14 @@ and a zone's or restrictor's volume as a shape attached to it. An entity whose c
 a multiplayer item or a Clear Sky or Shadow of Chernobyl packet, is left out: the command warns, and the sidecar names
 each one with its reason.
 
-A game starts from its root spawn, `spawns/all.spawn`, and mods often edit it after it was built, so its objects on the
+A game starts from its game spawn, `spawns/all.spawn`, and mods often edit it after it was built, so its objects on the
 level replace `level.spawn`'s where the game tree has one:
 
 - `--spawn <name>` reads `spawns/<name>.spawn` instead, such as a test spawn built for one level. It must exist.
 - Without `--spawn`, `all.spawn` is read where it exists, else the entities come from `level.spawn` alone.
-- The ids the AI compiler assigns while building the root spawn (game and level vertices, a level changer's destination)
+- The ids the AI compiler assigns while building the game spawn (game and level vertices, a level changer's destination)
   are taken from `level.spawn`, as the editor wrote them, so a scene built again gives the same `level.spawn`.
-- The sidecar's `rootSpawn` lists every object the two files disagree on, and keeps the update packets a rebuilt root
+- The sidecar's `gameSpawn` lists every object the two files disagree on, and keeps the update packets a rebuilt root
   spawn would not reproduce. The command reports the counts.
 
 - It writes `<name>.level`, a directory `<name>` beside it holding one `.part` file per tool, and a

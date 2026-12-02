@@ -1,9 +1,9 @@
 # Spawn CLI
 
-Spawn commands build, inspect and convert ALife `.spawn` files. Build a root spawn from the levels, or unpack one for
+Spawn commands build, inspect and convert ALife `.spawn` files. Build a game spawn from the levels, or unpack one for
 editing, then rebuild and verify a separate output before replacing the game's spawn file.
 
-## Build a root spawn
+## Build a game spawn
 
 `build` does what SDK 0.7's `xrAI -s` does: it reads each level's `level.ai`, `level.spawn` and `level.game` from a
 gamedata root and writes one spawn holding the game graph, its cross tables, every entity, the anomalies' artefact
@@ -171,7 +171,7 @@ ignores `reason`. Lists the game ships number their objects from zero; an object
 a `chunk_id` key.
 
 `pack`, `re-unpack` and `verify --unpacked` tell the two kinds of folder apart by what they hold: `header.ltx` for a
-root spawn, `level_spawns.ltx` for a level's list. A folder holding neither, or both, is refused.
+game spawn, `level_spawns.ltx` for a level's list. A folder holding neither, or both, is refused.
 
 ## Re-serialize a spawn file
 
