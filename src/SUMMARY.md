@@ -42,7 +42,7 @@
 
 - [XRF tools](tools/tools.md)
 
-  - [Tools application](tools/app/app.md)
+  - [XRF Editor](tools/editor/editor.md)
   - [Tools CLI](tools/cli/cli.md)
     - [Archive](tools/cli/archive.md)
     - [DDS](tools/cli/dds.md)

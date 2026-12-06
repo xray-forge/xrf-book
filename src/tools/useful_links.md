@@ -23,4 +23,4 @@ This page collects external tools and references commonly useful for X-Ray and S
 - [Windows Terminal](https://apps.microsoft.com/store/detail/windows-terminal/9N0DX20HK701): terminal for running build,
   CLI, and validation commands on Windows.
 - [TypeScriptToLua](https://typescripttolua.github.io/): TypeScript-to-Lua compiler used by the XRF script build.
-- [Tauri](https://tauri.app/): framework used by the XRF tools desktop app.
+- [Tauri](https://tauri.app/): framework used by XRF Editor.
