@@ -15,7 +15,8 @@ Use it for tasks that are awkward to do by hand:
 ## Repository layout
 
 - `crates/`: reusable Rust crates for X-Ray formats and project validation.
-- `bin/xrf-cli`: command-line tool.
+- `bin/xrf-cli`: command-line tool: the binary itself (`cli`), the infrastructure its commands share (`core`), and one
+  crate per command group (`commands`).
 - `bin/xrf-app`: Tauri backend for the desktop application: the application itself (`app`), the infrastructure its tools
   share (`core`), and one crate per tool area (`plugins`).
 - `bin/xrf-app/ui`: React frontend for the desktop application.
@@ -35,7 +36,7 @@ is the authority on what each tool currently supports.
 
 Tool behavior comes from the tools workspace, not from the book text:
 
-- CLI commands: `xrf-tools/bin/xrf-cli/src/commands`;
+- CLI commands: `xrf-tools/bin/xrf-cli/commands` and `xrf-tools/bin/xrf-cli/core`;
 - desktop backend commands: `xrf-tools/bin/xrf-app/plugins` and `xrf-tools/bin/xrf-app/core`;
 - desktop frontend routes: `xrf-tools/bin/xrf-app/ui/src/applications`;
 - reusable format logic: `xrf-tools/crates`.
