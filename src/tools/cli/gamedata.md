@@ -1,7 +1,8 @@
 # Gamedata CLI
 
-Gamedata commands verify assembled assets and show which files a game installation resolves. Run verification after a
-build or asset import, before launching or packaging the result.
+Gamedata commands verify assembled assets, show which files a game installation resolves, and take a whole gamedata
+apart into editable sources and back. Run verification after a build or asset import, before launching or packaging the
+result. For the round trip, see [Decompile and compile a whole gamedata](#decompile-and-compile-a-whole-gamedata).
 
 ## `gamedata verify`
 
@@ -353,6 +354,142 @@ missing mounted sources cannot produce a clean verification verdict merely becau
 
 Verification covers the resolved assets in the selected scope, including generated scripts and configs. It does not
 validate source files omitted from the build or replace testing the resulting game behavior.
+
+## Decompile and compile a whole gamedata
+
+Three commands take a whole gamedata through its sources and back:
+
+- `gamedata decompile` writes **rawdata**, the tree you edit: models, particles, spawns and levels as the sources the
+  SDK and XRF's tools edit, and every other file as it is.
+- `gamedata compile` builds rawdata into the gamedata the game loads.
+- `gamedata compare` checks that two gamedata trees load the same.
+
+From a directory holding a gamedata:
+
+```powershell
+xrf-cli gamedata decompile ./gamedata --dest ./rawdata
+xrf-cli gamedata compile ./rawdata --dest ./compiled --profile dev
+xrf-cli gamedata compare ./compiled --reference ./gamedata
+```
+
+Example output — a two-file gamedata compiled back unchanged, the worker lines left out:
+
+```text
+Decompiled ./gamedata into ./rawdata: 2 file(s) written, 0 unchanged, 0 excluded
+Compiled ./rawdata into ./compiled: 2 file(s) written, 0 unchanged, 0 up to date
+./compiled is the same as ./gamedata: 2 file(s)
+```
+
+Exit code: `0` for each.
+
+The decompile also takes a game installation, reading its archives with its loose files. `--exclude levels/mp_*` leaves
+the multiplayer levels out; a later decompile into the same rawdata remembers what was excluded.
+
+### What rawdata holds
+
+| Gamedata                                    | Rawdata                                                                                                                 |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| A model, `meshes/**/*.ogf` or `*.dm`        | The object the SDK's Actor Editor opens, `objects/**/*.object`, with an `.xrf.json` sidecar                             |
+| `particles.xr`                              | A directory `particles.xr/` holding `effects.ltx`, `groups.ltx` and `header.ltx`                                        |
+| A spawn file, `*.spawn`                     | A directory named as the file, as [`spawn unpack`](spawn.md) writes it                                                  |
+| A whole game's spawn, `spawns/*.spawn`      | A directory holding `game_spawn.ltx`, which names the levels it is built from                                           |
+| A level, `levels/<name>/`                   | The Level Editor's scene: `levels/<name>.level`, its parts in `levels/<name>/`, its objects in `objects/levels/<name>/` |
+| Any other file, such as configs and scripts | The same file                                                                                                           |
+
+The decompile builds each file back from its source before writing it. A file that would not come back the same is kept
+as it is and named in the report, so the rawdata always holds the whole gamedata. A level whose textures lack a `.thm`,
+for example, is kept as its files.
+
+A game spawn's recipe lists its levels, and may name the level the actor starts on:
+
+```ini
+[game_spawn]
+levels = zaton, jupiter, pripyat, labx8, jupiter_underground
+start = zaton
+```
+
+The compile builds the spawn from the levels it has just compiled. A level no file of the rawdata gives refuses the
+spawn.
+
+### Records and edits
+
+Each tree keeps a record at its root, sorted one entry to a line so that a commit shows what changed:
+
+- `rawdata.xrf.json`, written by the decompile, holds the SHA-256 of each file as it was decompiled.
+- `build.xrf.json`, written by the compile, holds the profile and, for each file, what it was built from.
+
+Both commands refuse a directory that holds files but not their record, so neither writes into a tree it did not make.
+
+Decompiling again into the same rawdata updates only what nobody edited. An edited file is left alone while the gamedata
+still gives what it gave; when the gamedata changed too, the file is refused by name:
+
+```text
+1 file(s) refused:
+  configs\system.ltx: it was edited since it was decompiled, and the gamedata changed too
+Decompiled ./gamedata into ./rawdata: 0 file(s) written, 1 unchanged, 0 excluded
+Check failed: 1 finding(s)
+```
+
+Exit code: `3`. Add `--force configs/system.ltx` to overwrite that one file with the gamedata's.
+
+### Profiles and partial compiles
+
+`--profile` sets how much work a level's light is worth:
+
+- `release`, the default, lights levels as their scenes ask and builds every file.
+- `dev` lights levels by a quick estimate and leaves every file that is up to date since the last compile: its rule,
+  everything it read, and everything it wrote are as the record says.
+
+A gamedata keeps the profile it was first compiled with. A compile with the other profile stops with exit code `1`;
+compile it into another directory.
+
+`--kinds` and `--levels` build only some files, such as `--kinds kept` or `--levels zaton,jupiter`. What they leave is
+named stale where it is not up to date, and the next full compile builds it. `--check` builds and writes nothing, and
+names what a compile would:
+
+```text
+1 file(s) left stale, which a compile of everything builds:
+  configs\system.ltx: configs/system.ltx changed
+Checked ./compiled against ./rawdata: 1 file(s) up to date
+Check failed: 1 finding(s)
+```
+
+Exit code: `3`, so `--check` can guard a commit of a compiled gamedata.
+
+A file of the gamedata that no file of the rawdata gives is an orphan: the compile names it, and deletes it only with
+`--clean`. Compiling a game spawn over an older one is named too, because games saved with the old spawn do not load.
+
+### What a comparison forgives
+
+`gamedata compare` compares files byte for byte, except where two correct compiles may write the same content
+differently:
+
+| File                      | Counted the same where                                                                  |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| A model, a breakable part | The engine reads the same of it                                                         |
+| A game spawn              | A game starts from it the same way                                                      |
+| `level.ai`                | Its nodes stand and link alike, and at most 15% have another cover                      |
+| `level.cform`             | At most 3% of its faces are in one file alone, in any order                             |
+| `level.details`           | It plants alike, and at most 1% of the planted slots are lit more than a step otherwise |
+| `level.ltx`               | Its fields hold the same values, whatever the layout                                    |
+
+A level's render geometry and light maps are compared byte for byte, as no measure says that two bakes of light look
+alike. Files of the repository or host a tree is kept in, such as `.git*`, `.idea`, `.DS_Store` and a readme or licence
+at the root, are neither listed nor compared.
+
+### Results and reports
+
+Each command writes every file it can, then exits `3` where anything was refused, left stale or orphaned, or, for
+`compare`, where the trees differ; `1` on an error such as an unreadable tree. With `--report`, the
+[shared report envelope](cli.md#reporting) holds:
+
+- for `decompile`, files written and unchanged per rule, `excluded`, `unconverted` (kept as they are, with the reason),
+  `edited`, `refused` and `incomplete`;
+- for `compile`, files `written`, `unchanged` and `current` (left up to date) per rule, `stale`, `refused`, `orphans`
+  and `incomplete`;
+- for `compare`, the `identical` and `equivalent` counts, and the `different`, `missing` and `extra` files.
+
+[XRF Editor](../editor/editor.md)'s gamedata decompiler and compiler run the same code.
 
 ## Command reference
 
