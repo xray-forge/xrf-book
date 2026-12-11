@@ -256,7 +256,7 @@ Findings carry a stable rule identifier. These groups expose the following rules
 - **Scripts:** `scripts.read`, `scripts.syntax`. `scripts.read`: the script does not read as Windows-1251 text.
   `scripts.syntax`: LuaJIT's parser rejects the script, and the finding gives the parser's message.
 - **Shaders:** `shaders.include-cycle`, `shaders.include-missing`, `shaders.include-syntax`, `shaders.lua-syntax`,
-  `shaders.renderer-root`, `shaders.source-invalid`, `shaders.source-read`.
+  `shaders.renderer-root`, `shaders.source-read`.
 - **Sounds:** `sounds.files`, `sounds.references`. The breaking, step and collide sounds of material pairs count as
   references, reported once per name against `gamemtl.xr`.
 - **Spawns:** `spawns.read`.
