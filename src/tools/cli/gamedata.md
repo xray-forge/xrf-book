@@ -440,6 +440,12 @@ Exit code: `3`. Add `--force configs/system.ltx` to overwrite that one file with
 - `dev` lights levels by a quick estimate and leaves every file that is up to date since the last compile: its rule,
   everything it read, and everything it wrote are as the record says.
 
+`dev` rebuilds a level in four parts: the build of its scene, the geometry with its light, the details' light, and the
+AI map. Each part is rebuilt only where what it reads changed. Moving a spawn element rebuilds only the build, and
+leaves the light baked as it was. To rebuild one part alone, a `dev` compile keeps the files its parts hand each other,
+such as `build.prj`, in a `.xrf-build` directory at the gamedata's root. The game never reads that directory, and
+deleting it only means the next compile rebuilds more.
+
 A gamedata keeps the profile it was first compiled with. A compile with the other profile stops with exit code `1`;
 compile it into another directory.
 
