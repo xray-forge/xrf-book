@@ -98,7 +98,7 @@ xrf-cli archive pack [OPTIONS] <path>
 | `--exclude-directory-shallow <exclude-directory-shallow>...` |          |            | Directory to leave out while its contents still pack, repeatable                                               |
 | `--exclude-extension <exclude-extension>...`                 |          |            | Extension pattern that keeps a file out, such as *.txt, repeatable                                             |
 | `--no-skip-list`                                             |          |            | Keep editor and source leftovers the engine build normally drops                                               |
-| `-d, --dest <dest>`                                          |          | `packed`   | Folder the volumes are written to                                                                              |
+| `-d, --dest <dest>`                                          |          | `packed`   | Directory the volumes are written to                                                                           |
 | `-n, --name <name>`                                          |          | `gamedata` | Base name of the volumes, written as &lt;name&gt;.db0, &lt;name&gt;.db1 and so on                              |
 | `--header <header>...`                                       |          |            | Header entry written into the archive as &lt;key&gt;=&lt;value&gt;, repeatable, merged over the default header |
 | `--store`                                                    |          |            | Store every file instead of compressing what the engine expects compressed                                     |
@@ -129,7 +129,7 @@ xrf-cli archive pack-patch [OPTIONS] <path>
 | `--ignore <ignore>...`                       |          |          | Logical prefix dropped from the comparison, repeatable                                                         |
 | `--exclude-extension <exclude-extension>...` |          |          | Extension pattern that keeps a file out of the comparison, such as *.txt, repeatable                           |
 | `--verify-payload`                           |          |          | Confirm every checksum match by comparing the payloads themselves                                              |
-| `-d, --dest <dest>`                          |          | `packed` | Folder the volumes are written to                                                                              |
+| `-d, --dest <dest>`                          |          | `packed` | Directory the volumes are written to                                                                           |
 | `-n, --name <name>`                          |          | `patch`  | Base name of the volumes, written as &lt;name&gt;.db0, &lt;name&gt;.db1 and so on                              |
 | `--header <header>...`                       |          |          | Header entry written into the archive as &lt;key&gt;=&lt;value&gt;, repeatable, merged over the default header |
 | `--store`                                    |          |          | Store every file instead of compressing what the engine expects compressed                                     |
@@ -150,18 +150,18 @@ Unpack an archive into separate files
 xrf-cli archive unpack [OPTIONS] <path>
 ```
 
-| Option              | Required | Default    | Description                                                                                                                |
-| ------------------- | -------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`            | yes      |            | Path to an archive volume or a directory containing volumes                                                                |
-| `-d, --dest <dest>` |          | `unpacked` | Folder to unpack into                                                                                                      |
-| `--dry-run`         |          |            | Report what would be unpacked without writing anything                                                                     |
-| `-f, --force`       |          |            | Overwrite files already in the folder, names compared without case; without it, one there is refused before any is written |
-| `-j, --jobs <JOBS>` |          | `auto`     | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                                           |
-| `--refuse-links`    |          |            | Refuse to write through links or junctions already below the destination, instead of following them                        |
-| `-s, --silent`      |          |            | Turn off logging                                                                                                           |
-| `-v, --verbose`     |          |            | Turn on verbose logging                                                                                                    |
-| `--json`            |          |            | Write the run's JSON report to stdout, moving human output to stderr                                                       |
-| `--report <PATH>`   |          |            | Write the run's JSON report to a file                                                                                      |
+| Option              | Required | Default    | Description                                                                                                                   |
+| ------------------- | -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`            | yes      |            | Path to an archive volume or a directory containing volumes                                                                   |
+| `-d, --dest <dest>` |          | `unpacked` | Directory to unpack into                                                                                                      |
+| `--dry-run`         |          |            | Report what would be unpacked without writing anything                                                                        |
+| `-f, --force`       |          |            | Overwrite files already in the directory, names compared without case; without it, one there is refused before any is written |
+| `-j, --jobs <JOBS>` |          | `auto`     | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                                              |
+| `--refuse-links`    |          |            | Refuse to write through links or junctions already below the destination, instead of following them                           |
+| `-s, --silent`      |          |            | Turn off logging                                                                                                              |
+| `-v, --verbose`     |          |            | Turn on verbose logging                                                                                                       |
+| `--json`            |          |            | Write the run's JSON report to stdout, moving human output to stderr                                                          |
+| `--report <PATH>`   |          |            | Write the run's JSON report to a file                                                                                         |
 
 ## `xrf-cli archive verify`
 

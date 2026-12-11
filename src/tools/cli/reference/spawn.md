@@ -48,7 +48,7 @@ xrf-cli spawn info [OPTIONS] <path>
 
 ## `xrf-cli spawn pack`
 
-Pack an unpacked spawn file folder into one *.spawn
+Pack an unpacked spawn file directory into one *.spawn
 
 ```txt
 xrf-cli spawn pack [OPTIONS] --dest <dest> <path>
@@ -56,7 +56,7 @@ xrf-cli spawn pack [OPTIONS] --dest <dest> <path>
 
 | Option              | Required | Default | Description                                                                 |
 | ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Unpacked spawn file folder                                                  |
+| `<path>`            | yes      |         | Unpacked spawn file directory                                               |
 | `-d, --dest <dest>` | yes      |         | Packed *.spawn written                                                      |
 | `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
 | `-s, --silent`      |          |         | Turn off logging                                                            |
@@ -84,7 +84,7 @@ xrf-cli spawn repack [OPTIONS] --dest <dest> <path>
 
 ## `xrf-cli spawn re-unpack`
 
-Read an unpacked spawn file folder and write it unpacked again
+Read an unpacked spawn file directory and write it unpacked again
 
 ```txt
 xrf-cli spawn re-unpack [OPTIONS] --dest <dest> <path>
@@ -92,8 +92,8 @@ xrf-cli spawn re-unpack [OPTIONS] --dest <dest> <path>
 
 | Option              | Required | Default | Description                                                                 |
 | ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Unpacked spawn file folder                                                  |
-| `-d, --dest <dest>` | yes      |         | Folder the re-unpacked spawn file is written to                             |
+| `<path>`            | yes      |         | Unpacked spawn file directory                                               |
+| `-d, --dest <dest>` | yes      |         | Directory the re-unpacked spawn file is written to                          |
 | `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
 | `-s, --silent`      |          |         | Turn off logging                                                            |
 | `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
@@ -102,7 +102,7 @@ xrf-cli spawn re-unpack [OPTIONS] --dest <dest> <path>
 
 ## `xrf-cli spawn unpack`
 
-Unpack a *.spawn into a folder of text files
+Unpack a *.spawn into a directory of text files
 
 ```txt
 xrf-cli spawn unpack [OPTIONS] --dest <dest> <path>
@@ -111,7 +111,7 @@ xrf-cli spawn unpack [OPTIONS] --dest <dest> <path>
 | Option              | Required | Default | Description                                                                 |
 | ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
 | `<path>`            | yes      |         | Packed *.spawn                                                              |
-| `-d, --dest <dest>` | yes      |         | Folder the unpacked spawn file is written to                                |
+| `-d, --dest <dest>` | yes      |         | Directory the unpacked spawn file is written to                             |
 | `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
 | `-s, --silent`      |          |         | Turn off logging                                                            |
 | `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
@@ -128,8 +128,8 @@ xrf-cli spawn verify [OPTIONS] <path>
 
 | Option            | Required | Default | Description                                                          |
 | ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Packed *.spawn, or its unpacked folder with --unpacked               |
-| `-u, --unpacked`  |          |         | Read the path as an unpacked spawn file folder                       |
+| `<path>`          | yes      |         | Packed *.spawn, or its unpacked directory with --unpacked            |
+| `-u, --unpacked`  |          |         | Read the path as an unpacked spawn file directory                    |
 | `-s, --silent`    |          |         | Turn off logging                                                     |
 | `-v, --verbose`   |          |         | Turn on verbose logging                                              |
 | `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |

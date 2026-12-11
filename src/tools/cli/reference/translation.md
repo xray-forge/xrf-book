@@ -36,7 +36,7 @@ xrf-cli translation format [OPTIONS] <path>...
 
 | Option                          | Required | Default | Description                                                                                                                  |
 | ------------------------------- | -------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`                        | yes      |         | Json translation sources, or folders holding them                                                                            |
+| `<path>`                        | yes      |         | Json translation sources, or directories holding them                                                                        |
 | `-c, --check`                   |          |         | Run formatter in check mode                                                                                                  |
 | `--line-endings <line-endings>` |          |         | Write these line endings instead of preserving each file's own, and judge them in check mode. Possible values: `lf`, `crlf`. |
 | `-s, --silent`                  |          |         | Turn off logging                                                                                                             |
@@ -54,7 +54,7 @@ xrf-cli translation initialize [OPTIONS] <path>
 
 | Option            | Required | Default | Description                                                          |
 | ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to translation folder                                           |
+| `<path>`          | yes      |         | Path to translation directory                                        |
 | `-s, --silent`    |          |         | Turn off logging                                                     |
 | `-v, --verbose`   |          |         | Turn on verbose logging                                              |
 | `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |

@@ -15,10 +15,11 @@ xrf-cli sprite pack-description [OPTIONS] --base <base> <path>
 | Option              | Required | Default | Description                                                                                         |
 | ------------------- | -------- | ------- | --------------------------------------------------------------------------------------------------- |
 | `<path>`            | yes      |         | XML file describing the sheets                                                                      |
-| `--base <base>`     | yes      |         | Folder the described sprites are read from                                                          |
-| `-d, --dest <dest>` |          |         | Folder the packed sheets are written to, defaults to the base folder                                |
+| `--base <base>`     | yes      |         | Directory the described sprites are read from                                                       |
+| `-d, --dest <dest>` |          |         | Directory the packed sheets are written to, defaults to the base directory                          |
 | `--file <file>...`  |          |         | Name of a described file to pack, repeatable; packs every described file if omitted                 |
 | `--strict`          |          |         | Fail on a sprite that cannot be read instead of leaving its place empty                             |
+| `-j, --jobs <JOBS>` |          | `auto`  | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                    |
 | `--refuse-links`    |          |         | Refuse to write through links or junctions already below the destination, instead of following them |
 | `-s, --silent`      |          |         | Turn off logging                                                                                    |
 | `-v, --verbose`     |          |         | Turn on verbose logging                                                                             |
@@ -35,10 +36,10 @@ xrf-cli sprite pack-equipment [OPTIONS] --system-ltx <system-ltx> --dest <dest> 
 
 | Option                      | Required | Default | Description                                                                                         |
 | --------------------------- | -------- | ------- | --------------------------------------------------------------------------------------------------- |
-| `<path>`                    | yes      |         | Folder holding one icon per section                                                                 |
-| `--system-ltx <system-ltx>` | yes      |         | Path to system ltx file or root folder with ltx files                                               |
+| `<path>`                    | yes      |         | Directory holding one icon per section                                                              |
+| `--system-ltx <system-ltx>` | yes      |         | Path to system ltx file or root directory with ltx files                                            |
 | `-d, --dest <dest>`         | yes      |         | Equipment sprite dds file to write                                                                  |
-| `--gamedata <gamedata>`     |          |         | Path to gamedata folder for resources usage                                                         |
+| `--gamedata <gamedata>`     |          |         | Path to gamedata directory for resources usage                                                      |
 | `--strict`                  |          |         | Fail on an icon that cannot be read or placed instead of skipping it                                |
 | `--dltx`                    |          |         | Resolve configs with the Monolith/Anomaly DLTX patch dialect, applying mod_&lt;base&gt;_*.ltx files |
 | `-s, --silent`              |          |         | Turn off logging                                                                                    |
@@ -57,8 +58,8 @@ xrf-cli sprite unpack-description [OPTIONS] --base <base> <path>
 | Option              | Required | Default | Description                                                                                                                          |
 | ------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `<path>`            | yes      |         | XML file describing the sheets                                                                                                       |
-| `--base <base>`     | yes      |         | Folder the described sheets are read from                                                                                            |
-| `-d, --dest <dest>` |          |         | Folder the sprites are written to, defaults to the base folder                                                                       |
+| `--base <base>`     | yes      |         | Directory the described sheets are read from                                                                                         |
+| `-d, --dest <dest>` |          |         | Directory the sprites are written to, defaults to the base directory                                                                 |
 | `--file <file>...`  |          |         | Name of a described file to unpack, repeatable; unpacks every described file if omitted                                              |
 | `--strict`          |          |         | Fail on a sheet that cannot be read or a sprite outside its sheet instead of skipping it                                             |
 | `-f, --force`       |          |         | Overwrite sprites already in the destination, names compared without case; without it, one there is refused before any sprite is cut |
@@ -80,8 +81,8 @@ xrf-cli sprite unpack-equipment [OPTIONS] --system-ltx <system-ltx> --dest <dest
 | Option                      | Required | Default | Description                                                                                         |
 | --------------------------- | -------- | ------- | --------------------------------------------------------------------------------------------------- |
 | `<path>`                    | yes      |         | Equipment sprite dds file to read                                                                   |
-| `--system-ltx <system-ltx>` | yes      |         | Path to system ltx file or root folder with ltx files                                               |
-| `-d, --dest <dest>`         | yes      |         | Folder the section icons are written to                                                             |
+| `--system-ltx <system-ltx>` | yes      |         | Path to system ltx file or root directory with ltx files                                            |
+| `-d, --dest <dest>`         | yes      |         | Directory the section icons are written to                                                          |
 | `--dltx`                    |          |         | Resolve configs with the Monolith/Anomaly DLTX patch dialect, applying mod_&lt;base&gt;_*.ltx files |
 | `--refuse-links`            |          |         | Refuse to write through links or junctions already below the destination, instead of following them |
 | `-s, --silent`              |          |         | Turn off logging                                                                                    |
@@ -99,7 +100,7 @@ xrf-cli sprite verify-equipment [OPTIONS] <path>
 
 | Option            | Required | Default | Description                                                                                         |
 | ----------------- | -------- | ------- | --------------------------------------------------------------------------------------------------- |
-| `<path>`          | yes      |         | System ltx file, or a root folder of ltx files                                                      |
+| `<path>`          | yes      |         | System ltx file, or a root directory of ltx files                                                   |
 | `--dltx`          |          |         | Resolve configs with the Monolith/Anomaly DLTX patch dialect, applying mod_&lt;base&gt;_*.ltx files |
 | `-s, --silent`    |          |         | Turn off logging                                                                                    |
 | `-v, --verbose`   |          |         | Turn on verbose logging                                                                             |

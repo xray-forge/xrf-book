@@ -77,7 +77,7 @@ xrf-cli particle list [OPTIONS] <path>
 
 ## `xrf-cli particle pack`
 
-Pack an unpacked particles file folder into one particles.xr
+Pack an unpacked particles file directory into one particles.xr
 
 ```txt
 xrf-cli particle pack [OPTIONS] --dest <dest> <path>
@@ -85,7 +85,7 @@ xrf-cli particle pack [OPTIONS] --dest <dest> <path>
 
 | Option              | Required | Default | Description                                                                 |
 | ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Unpacked particles file folder                                              |
+| `<path>`            | yes      |         | Unpacked particles file directory                                           |
 | `-d, --dest <dest>` | yes      |         | Packed particles.xr written                                                 |
 | `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
 | `-s, --silent`      |          |         | Turn off logging                                                            |
@@ -113,7 +113,7 @@ xrf-cli particle repack [OPTIONS] --dest <dest> <path>
 
 ## `xrf-cli particle re-unpack`
 
-Read an unpacked particles file folder and write it unpacked again
+Read an unpacked particles file directory and write it unpacked again
 
 ```txt
 xrf-cli particle re-unpack [OPTIONS] --dest <dest> <path>
@@ -121,8 +121,8 @@ xrf-cli particle re-unpack [OPTIONS] --dest <dest> <path>
 
 | Option              | Required | Default | Description                                                                 |
 | ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Unpacked particles file folder                                              |
-| `-d, --dest <dest>` | yes      |         | Folder the re-unpacked particles file is written to                         |
+| `<path>`            | yes      |         | Unpacked particles file directory                                           |
+| `-d, --dest <dest>` | yes      |         | Directory the re-unpacked particles file is written to                      |
 | `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
 | `-s, --silent`      |          |         | Turn off logging                                                            |
 | `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
@@ -131,7 +131,7 @@ xrf-cli particle re-unpack [OPTIONS] --dest <dest> <path>
 
 ## `xrf-cli particle unpack`
 
-Unpack a particles.xr into a folder of text files
+Unpack a particles.xr into a directory of text files
 
 ```txt
 xrf-cli particle unpack [OPTIONS] --dest <dest> <path>
@@ -140,7 +140,7 @@ xrf-cli particle unpack [OPTIONS] --dest <dest> <path>
 | Option              | Required | Default | Description                                                                 |
 | ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
 | `<path>`            | yes      |         | Packed particles.xr                                                         |
-| `-d, --dest <dest>` | yes      |         | Folder the unpacked particles file is written to                            |
+| `-d, --dest <dest>` | yes      |         | Directory the unpacked particles file is written to                         |
 | `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
 | `-s, --silent`      |          |         | Turn off logging                                                            |
 | `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
@@ -157,8 +157,8 @@ xrf-cli particle verify [OPTIONS] <path>
 
 | Option            | Required | Default | Description                                                          |
 | ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Packed particles.xr, or its unpacked folder with --unpacked          |
-| `-u, --unpacked`  |          |         | Read the path as an unpacked particles file folder                   |
+| `<path>`          | yes      |         | Packed particles.xr, or its unpacked directory with --unpacked       |
+| `-u, --unpacked`  |          |         | Read the path as an unpacked particles file directory                |
 | `-s, --silent`    |          |         | Turn off logging                                                     |
 | `-v, --verbose`   |          |         | Turn on verbose logging                                              |
 | `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |

@@ -4,6 +4,71 @@
 
 <!-- ANCHOR: commands -->
 
+## `xrf-cli gamedata compare`
+
+Compare a gamedata with another: byte for byte, but for models, game spawns and levels' AI maps, collision and details,
+which are compared by what the engine reads. Build records and a repository's own files are no part of either
+
+```txt
+xrf-cli gamedata compare [OPTIONS] --reference <reference> <path>
+```
+
+| Option                    | Required | Default | Description                                                                                                                                                              |
+| ------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `<path>`                  | yes      |         | Path to a gamedata tree or a game installation, such as a compiled gamedata                                                                                              |
+| `--reference <reference>` | yes      |         | Path to the gamedata tree or game installation it is to be the same as                                                                                                   |
+| `--exclude <PATTERN>...`  |          |         | What to leave out of both. Names a file, or a directory with all it holds, its last name ending in * for every name starting so, such as levels/mp_*; repeat for several |
+| `-j, --jobs <JOBS>`       |          | `auto`  | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                                                                                         |
+| `-s, --silent`            |          |         | Turn off logging                                                                                                                                                         |
+| `-v, --verbose`           |          |         | Turn on verbose logging                                                                                                                                                  |
+| `--json`                  |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                                                     |
+| `--report <PATH>`         |          |         | Write the run's JSON report to a file                                                                                                                                    |
+
+## `xrf-cli gamedata compile`
+
+Compile a whole rawdata into gamedata, with a build.xrf.json record of what each file was built from. Only files whose
+bytes change are written
+
+```txt
+xrf-cli gamedata compile [OPTIONS] --dest <dest> <path>
+```
+
+| Option                | Required | Default   | Description                                                                                                                                                                                                                                                                                                 |
+| --------------------- | -------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`              | yes      |           | Path to the rawdata, as gamedata decompile wrote it                                                                                                                                                                                                                                                         |
+| `-d, --dest <dest>`   | yes      |           | Directory of the gamedata to write: a new one, or one an earlier compile wrote                                                                                                                                                                                                                              |
+| `--profile <profile>` |          | `release` | How finely levels are lit: release as their scenes ask, building everything, or dev by a quick estimate, leaving what is up to date since the last dev compile. A gamedata compiled with one takes no other. Possible values: `release`, `dev`.                                                             |
+| `--kinds <RULE>...`   |          |           | Build only the files of these rules, and what a game spawn among them is built from where it is stale; comma-separated or repeated. The rest is left, and named stale where it is. Possible values: `kept`, `model`, `particles`, `spawn`, `level`, `game-spawn`. Accepts multiple values separated by `,`. |
+| `--levels <NAME>...`  |          |           | Build only these levels, by the names of their directories, each with every file in it; comma-separated or repeated. The rest is left, and named stale where it is. Accepts multiple values separated by `,`.                                                                                               |
+| `--check`             |          |           | Build and write nothing: name what is stale, orphaned or refused against the gamedata's record, and exit 3 where anything is                                                                                                                                                                                |
+| `--clean`             |          |           | Delete the files of the gamedata no file of the rawdata gives, rather than name them                                                                                                                                                                                                                        |
+| `-j, --jobs <JOBS>`   |          | `auto`    | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                                                                                                                                                                                                                            |
+| `-s, --silent`        |          |           | Turn off logging                                                                                                                                                                                                                                                                                            |
+| `-v, --verbose`       |          |           | Turn on verbose logging                                                                                                                                                                                                                                                                                     |
+| `--json`              |          |           | Write the run's JSON report to stdout, moving human output to stderr                                                                                                                                                                                                                                        |
+| `--report <PATH>`     |          |           | Write the run's JSON report to a file                                                                                                                                                                                                                                                                       |
+
+## `xrf-cli gamedata decompile`
+
+Decompile a whole gamedata into rawdata, with a rawdata.xrf.json record of what was written. Run again, it updates the
+files nobody changed since and refuses those that were
+
+```txt
+xrf-cli gamedata decompile [OPTIONS] --dest <dest> <path>
+```
+
+| Option                   | Required | Default | Description                                                                                                                                                                                                                               |
+| ------------------------ | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`                 | yes      |         | Path to a gamedata tree, or to a game installation, its archives read with its loose files                                                                                                                                                |
+| `-d, --dest <dest>`      | yes      |         | Directory of the rawdata to write: a new one, or one an earlier decompile wrote                                                                                                                                                           |
+| `--force <FILE>...`      |          |         | A file to write over even though it was changed since it was decompiled, such as configs/system.ltx, or particles.xr for every file of its directory. Repeat for several                                                                  |
+| `--exclude <PATTERN>...` |          |         | What to leave out of the rawdata; what the last decompile into it left out where not given. Names a file, or a directory with all it holds, its last name ending in * for every name starting so, such as levels/mp_*; repeat for several |
+| `-j, --jobs <JOBS>`      |          | `auto`  | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                                                                                                                                                          |
+| `-s, --silent`           |          |         | Turn off logging                                                                                                                                                                                                                          |
+| `-v, --verbose`          |          |         | Turn on verbose logging                                                                                                                                                                                                                   |
+| `--json`                 |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                                                                                                                      |
+| `--report <PATH>`        |          |         | Write the run's JSON report to a file                                                                                                                                                                                                     |
+
 ## `xrf-cli gamedata list`
 
 List assets resolved by an installation or gamedata tree
