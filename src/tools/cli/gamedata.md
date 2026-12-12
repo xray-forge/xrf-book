@@ -474,10 +474,20 @@ differently:
 | ------------------------- | --------------------------------------------------------------------------------------- |
 | A model, a breakable part | The engine reads the same of it                                                         |
 | A game spawn              | A game starts from it the same way                                                      |
+| `level.spawn`             | Its entities are alike, each held as a game spawn's                                     |
+| A level's breakables      | Each part's glass stands where the reference's does in the world                        |
 | `level.ai`                | Its nodes stand and link alike, and at most 15% have another cover                      |
 | `level.cform`             | At most 3% of its faces are in one file alone, in any order                             |
 | `level.details`           | It plants alike, and at most 1% of the planted slots are lit more than a step otherwise |
 | `level.ltx`               | Its fields hold the same values, whatever the layout                                    |
+
+A build cuts each breakable part into fragments at random and writes it in a frame of its own, so a part is placed in
+the world where its `breakable_object` stands, and its faces are held to the reference's within a millimetre, their
+normals within half a degree. Where the glass stands alike, the spawns are forgiven where those breakables stand.
+
+A reference's file its game never reads is not missing: a breakable part no `breakable_object` places, which an earlier
+build of the level left behind, is counted apart as `unread`. A decompile keeps its glass as an object the scene does
+not place, `<level>_unplaced_breakable_<N>`.
 
 A level's render geometry and light maps are compared byte for byte, and those that differ stay differences, but the
 comparison also measures how far apart the two levels' light lies on their surfaces. Comparing their bytes says little:
@@ -505,7 +515,7 @@ Each command writes every file it can, then exits `3` where anything was refused
   `edited`, `refused` and `incomplete`;
 - for `compile`, files `written`, `unchanged` and `current` (left up to date) per rule, `stale`, `refused`, `orphans`
   and `incomplete`;
-- for `compare`, the `identical` and `equivalent` counts, and the `different`, `missing` and `extra` files.
+- for `compare`, the `identical` and `equivalent` counts, and the `different`, `missing`, `unread` and `extra` files.
 
 [XRF Editor](../editor/editor.md)'s gamedata decompiler and compiler run the same code.
 

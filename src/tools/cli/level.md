@@ -114,7 +114,9 @@ Where the directory holds `level.geom`, the static geometry comes back as one `.
   back as objects and leave the spawn points. A ladder becomes `<name>_ladder_<N>`: the box the Build made of it, less
   its back face, standing at its foot, of the entity's game material or `materials\fake_ladders`. A breakable part
   becomes `<name>_breakable_<N>` from its `meshes\brkbl#<n>.ogf`, its fragments joined again, where its entity placed
-  it. A rebuild exports both again.
+  it. A rebuild exports both again. A part no entity places, which an earlier Build left behind and the game never
+  loads, becomes `<name>_unplaced_breakable_<n>` in its box's frame, an object the scene does not place, ready to be
+  placed again.
 - A sector that draws only trees would have no object to name. On such a level the sectors and portals are left out, so
   a rebuild does not number its sectors differently, and the sidecar names each empty sector.
 - The objects go under `--objects` at `levels\<name>\`, each with its own `.object.xrf.json` sidecar. By default that is
