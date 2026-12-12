@@ -479,9 +479,21 @@ differently:
 | `level.details`           | It plants alike, and at most 1% of the planted slots are lit more than a step otherwise |
 | `level.ltx`               | Its fields hold the same values, whatever the layout                                    |
 
-A level's render geometry and light maps are compared byte for byte, as no measure says that two bakes of light look
-alike. Files of the repository or host a tree is kept in, such as `.git*`, `.idea`, `.DS_Store` and a readme or licence
-at the root, are neither listed nor compared.
+A level's render geometry and light maps are compared byte for byte, and those that differ stay differences, but the
+comparison also measures how far apart the two levels' light lies on their surfaces. Comparing their bytes says little:
+a compile stores a chart of even light smaller, so one small change of light moves every chart after it in the
+lightmaps. The first of the level's differing light files reports how much of its surface lies within 2, 8 and 32 steps
+of 255 of the reference's light, and the farthest apart; its other light files point to that one:
+
+```text
+levels\labx8\level.geom: …; its lightmapped surfaces' light is the same at 78.3% of 622128 points, within 2 steps of
+255 at 96.1%, 8 at 99.7%, 32 at 100.0%, the worst 30 apart
+levels\labx8\lmap#1_1.dds: …; its level's light is measured on levels\labx8\level.geom
+```
+
+Two levels are not measured where their geometry differs, or where a surface is lit by its vertices in one and by
+lightmaps in the other. Files of the repository or host a tree is kept in, such as `.git*`, `.idea`, `.DS_Store` and a
+readme or licence at the root, are neither listed nor compared.
 
 ### Results and reports
 
