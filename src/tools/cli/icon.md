@@ -8,9 +8,11 @@ icons take a fraction of a second each.
 | --------------------------------------------- | ------------------------------------------------ |
 | Draw one model with a view of your own choice | [`icon render`](#draw-one-model)                 |
 | Draw the items a config tree declares         | [`icon render-items`](#draw-the-items-of-a-tree) |
+| Make a whole equipment sheet from models      | [`icon render-sheet`](#make-an-equipment-sheet)  |
 
 An icon is sized in inventory cells. `--density` sets the pixels a cell is drawn with, 100 unless given. The original
-equipment sheet has 50, and engines other than the native XRF game read that sheet at 50 only.
+equipment sheet has 50, and engines other than the native XRF game read that sheet at 50 only, so a sheet is made with
+what the configs say.
 
 ## Draw one model
 
@@ -98,6 +100,30 @@ Icon panel copies the icon on screen as such a section.
 In the game, an icon comes from the first of these an item has: the texture `inv_icon` names, the file in
 `textures/ui/item_icons`, its model, and its place on the sheet. An item drawn as a section says still needs
 `inv_grid_width` and `inv_grid_height`.
+
+## Make an equipment sheet
+
+```powershell
+xrf-cli icon render-sheet ./gamedata --dest ./ui_icon_equipment.dds --use-config
+```
+
+This writes the whole `ui_icon_equipment` sheet, so a game that reads only the sheet shows icons drawn from models too.
+Every item keeps the cells its config gives it, so no config changes. A `.png` destination writes a picture to look at.
+
+The run starts from the sheet the tree holds. Each slot then shows the first of these its item has: the texture
+`inv_icon` names, the file in `textures/ui/item_icons`, and its model. A slot keeps its old picture where the item has
+no model, where the model draws nothing, and where `--use-config` finds `inv_icon_render = none`. `--strict` fails the
+run instead when a picture cannot be had.
+
+Several items often share a slot. It shows the model more than half of them have, and a warning names the others. Where
+no model is so common, the slot keeps its old picture. Give the odd ones `inv_icon_render = none` to have the rest
+drawn.
+
+Keep the original sheet: once a made one takes its place, the next run starts from that. `--section` and `--category`
+draw only some of the items, and the rest keep their old pictures.
+
+The sheet has the pixels a cell the configs say, 50 unless `icon_cell_size` is set. With another `--density`, set
+`icon_cell_size` in `[inventory]` to the same number. Only the native XRF game reads it.
 
 ## Command reference
 
