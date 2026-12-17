@@ -26,6 +26,9 @@ Turn the model with `--yaw`, `--pitch` and `--roll`. `--fov 0` draws it without 
 `neutral` keeps a texture's own colours, `warm` adds an orange edge, and `dark-metal` suits blackened guns but bleaches
 pale items.
 
+`--set` changes one value at a time, named as a [render section](#draw-as-the-configs-say) names it:
+`--set rim_intensity=5 --set contrast=1.2`. It wins over every other flag.
+
 Repeat `--hide-bone` for each part to leave out, such as a scope that is an addon. Everything attached to that bone is
 hidden too. A bone the model lacks is an error.
 
@@ -46,7 +49,50 @@ Narrow the run with `--section` and `--category`, each repeatable. `--format png
 An item whose model is missing or draws nothing is skipped with a warning, and the rest are still written. With
 `--strict`, such an item fails the run and no icon is written. Existing icons are kept unless `--force` is given.
 
-Outfits are drawn as the folded bundle that lies in the world, not as worn.
+Outfits are drawn as the folded bundle that lies in the world, not as worn, unless a render section names another model.
+
+### Draw as the configs say
+
+An item can say how its icon is drawn by naming a section in `inv_icon_render`. Several items can share one, and
+sections inherit as any others do.
+
+```ini
+[wpn_ak74]
+inv_icon_render = icon_rifle_dark
+
+[icon_rifle_dark]
+look = dark_metal
+yaw = 112
+rim_intensity = 5
+```
+
+The native XRF game draws the item so. The command does only when asked:
+
+```powershell
+xrf-cli icon render-items ./gamedata --dest ./icons --use-config
+```
+
+Without `--use-config` the sections are left aside, and a warning counts the items that name one. The view and look
+flags apply to every item drawn and win over its section.
+
+| Key                                               | Value                                                     |
+| ------------------------------------------------- | --------------------------------------------------------- |
+| `visual`                                          | Model to draw in place of the item's own                  |
+| `hide_bones`                                      | Bones to leave out, separated by commas                   |
+| `yaw`, `pitch`, `roll`, `field_of_view`, `margin` | As the flags of `icon render`                             |
+| `look`                                            | `neutral`, `warm` or `dark_metal`                         |
+| `key_angle`, `key_elevation`                      | Where the main light stands, in degrees                   |
+| `key_intensity`, `key_color`                      | Its strength, and its colour as three numbers from 0 to 1 |
+| `fill_*`, `rim_*`                                 | The same for the soft light and the edge light            |
+| `contrast`, `saturation`, `sharpness`             | How the picture is finished                               |
+| `reflections`, `ambient_intensity`, `bounce`      | Light from the surroundings                               |
+
+A key left out keeps the default of the item's sort. An unknown key or a value out of range stops the run. The editor's
+Icon panel copies the icon on screen as such a section.
+
+In the game, an icon comes from the first of these an item has: the texture `inv_icon` names, the file in
+`textures/ui/item_icons`, its model, and its place on the sheet. An item drawn as a section says still needs
+`inv_grid_width` and `inv_grid_height`.
 
 ## Command reference
 
