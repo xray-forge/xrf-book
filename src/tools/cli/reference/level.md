@@ -31,7 +31,7 @@ level.snd_env and level.wallmarks where the scene holds them. Given --game-mater
 reads, from the scene's objects: build.prj with the scene's build options, level.ltx, level.hom and level.som where
 objects occlude, build.details and its atlas build_details.dds where the scene holds details, build.aimap where it holds
 an AI map, the impostor atlas level_lods.dds and level_lods_nm.dds where a multi-use object has an impostor, and each
-breakable part as meshes/brkbl#<n>.ogf
+breakable part as meshes/brkbl#&lt;n&gt;.ogf
 
 ```txt
 xrf-cli level build [OPTIONS] --dest <dest> <path>

@@ -7,7 +7,9 @@
 ## `xrf-cli gamedata compare`
 
 Compare a gamedata with another: byte for byte, but for models, game spawns and levels' AI maps, collision and details,
-which are compared by what the engine reads. Build records and a repository's own files are no part of either
+which are compared by what the engine reads, and levels' breakables, compared by where their glass stands. A reference's
+file its game never reads, such as a breakable part nothing places, is counted apart. Build records and a repository's
+own files are no part of either
 
 ```txt
 xrf-cli gamedata compare [OPTIONS] --reference <reference> <path>
