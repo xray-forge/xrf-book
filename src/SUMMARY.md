@@ -50,6 +50,7 @@
     - [Docs](tools/cli/docs.md)
     - [Gamedata](tools/cli/gamedata.md)
     - [Game materials](tools/cli/gamemtl.md)
+    - [Icon](tools/cli/icon.md)
     - [Level](tools/cli/level.md)
     - [LTX](tools/cli/ltx.md)
     - [Object](tools/cli/object.md)
