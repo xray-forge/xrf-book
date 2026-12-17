@@ -39,7 +39,7 @@ xrf-cli icon render-items ./gamedata --dest ./gamedata/textures/ui/item_icons
 ```
 
 This draws every section with an inventory icon and a `visual`, each into `<section>.dds`, turned by its sort of item:
-guns from the side, helmets from the front, outfits and small things from above. Weapons are drawn without their addons.
+guns from the side, outfits and helmets from the front, small things from above. Weapons are drawn without their addons.
 The native XRF game and the editor use the pictures in `textures/ui/item_icons` in place of the sheet's; delete a file
 to go back to the sheet.
 
@@ -50,6 +50,7 @@ An item whose model is missing or draws nothing is skipped with a warning, and t
 `--strict`, such an item fails the run and no icon is written. Existing icons are kept unless `--force` is given.
 
 Outfits are drawn as the folded bundle that lies in the world, not as worn, unless a render section names another model.
+An outfit or helmet whose model lies on its back is seen from above, and one whose model stands from the side it faces.
 
 ### Draw as the configs say
 
