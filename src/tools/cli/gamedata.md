@@ -383,7 +383,9 @@ Compiled ./rawdata into ./compiled: 2 file(s) written, 0 unchanged, 0 up to date
 Exit code: `0` for each.
 
 The decompile also takes a game installation, reading its archives with its loose files. `--exclude levels/mp_*` leaves
-the multiplayer levels out; a later decompile into the same rawdata remembers what was excluded.
+the multiplayer levels out, and `--exclude shaders/r3/*.ps` every file below `shaders/r3` ending so.
+`--keep particles.xr` holds the library as the game's own file instead of as its sources, for a kind you edit that way.
+A later decompile into the same rawdata remembers both.
 
 ### What rawdata holds
 
