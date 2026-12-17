@@ -1,8 +1,8 @@
 # Archive CLI
 
-Archive commands package gamedata into X-Ray `.db` or `.xdb` volumes, inspect their contents, and extract or verify
-stored files. Use `pack` for a full distribution and `pack-patch` for added or modified files relative to an
-installation.
+Archive commands package gamedata into X-Ray `.db` or `.xdb` volumes, or into XRF's own
+[`.xrfdb` volumes](#pack-xrfdb-volumes), inspect their contents, and extract or verify stored files. Use `pack` for a
+full distribution and `pack-patch` for added or modified files relative to an installation.
 
 Packing examples run from a project containing `target/gamedata`. Inspection and unpacking examples use a `db` directory
 in the current working directory. Source paths and output destinations are separate.
@@ -34,8 +34,8 @@ volumes beside the source, as `target\db` sits beside `target\gamedata` here: a 
 refused, because the next run would pack those volumes as source files. Volume files already in a source, such as
 `old.db0` or `patch.xdb`, are skipped unless `--no-skip-list` is given.
 
-By default, a volume can be up to 1900 MB and receives a header that mounts its contents at `$fs_root$\gamedata\`. That
-is the usual setting for a `gamedata` archive. To add or change one entry, name it:
+By default, a `.db` volume can be up to 1900 MB and receives a header that mounts its contents at `$fs_root$\gamedata\`.
+That is the usual setting for a `gamedata` archive. To add or change one entry, name it:
 
 ```powershell
 xrf-cli archive pack target\gamedata --dest target\db --name gamedata `
@@ -121,9 +121,10 @@ relative to the source.
 ### Common packing options
 
 - Use `--store` to store every file without compression.
-- Use `--max-size <MB>` to choose a volume cap from 1 through 1900 MB. `--oversized-volumes` permits a larger cap only
-  for an engine fork that supports it.
+- Use `--max-size <MB>` to choose a volume cap from 1 through 1900 MB. `--oversized-volumes` permits a larger `.db` cap
+  only for an engine fork that supports it.
 - Use `--xdb` to create `.xdb` volumes.
+- Use `--xrfdb` to create [`.xrfdb` volumes](#pack-xrfdb-volumes), which the X-Ray engine cannot read.
 - Use `--no-skip-list` to retain editor and source leftovers that the normal engine-build skip list excludes.
 - Use `--verbose` to see every selected, skipped, stored, compressed, and deduplicated file while packing.
 
@@ -161,10 +162,74 @@ xrf-cli archive pack target\gamedata --dest target\db --name gamedata --force
 prune higher-numbered volumes left by a larger previous build. Prefer a fresh output directory, verify its complete set,
 then replace the old distribution. A non-forced failed run removes the volumes it created.
 
+## Pack `.xrfdb` volumes
+
+`.xrfdb` is an archive format of XRF's own. Only the XRF tools, the XRF Editor and the native XRF game, `xrf-game`, read
+it. The X-Ray engine does not: it skips an `.xrfdb` volume without an error, so a game packed this way starts with its
+files missing. Keep `.db` for anything the X-Ray engine loads.
+
+Add `--xrfdb` to a pack, then verify the set:
+
+```powershell
+xrf-cli archive pack target\gamedata --dest target\xrfdb --name gamedata --xrfdb
+xrf-cli archive verify target\xrfdb
+```
+
+An `.xrfdb` set differs from a `.db` one in three ways:
+
+- Every file is tried with LZ4 compression, in blocks of 256 KiB that decompress independently, and stays compressed
+  only where that saves at least an eighth of its size. The rest, such as sounds and video, is stored as it is. A `.db`
+  pack compresses only the file types the engine expects compressed. `--store` stores every file uncompressed.
+- A volume has no size cap. The pack writes one `gamedata.xrfdb` unless `--max-size` is given, and then writes
+  `gamedata.xrfdb0`, `gamedata.xrfdb1`, and so on. `--xdb` and `--oversized-volumes` are refused beside `--xrfdb`.
+- A volume keeps only where it mounts, the header's `entry_point`. Other entries you name, such as `creator` or
+  `level_ver`, are left out, and the pack names them in a warning.
+
+`archive list --verbose` shows how each file is stored, `lz4` or `raw`, and `archive info` names the format of the set.
+`archive verify`, `unpack` and `extract` check every `.xrfdb` file against its CRC. `xrf-game` does not when it loads
+the files, so verify a set after copying it.
+
+### Keep one format per installation
+
+The XRF tools and `xrf-game` refuse a directory holding both `.db` and `.xrfdb` volumes, at any depth, with an error
+naming one volume of each. Packing `--xrfdb` into a destination that holds `.db` volumes is refused as well, even with
+`--force`. Loose files still override archived ones in either format.
+
+A patch therefore takes the format of the game it patches. For a game packed as `.xrfdb`, write the patch as `.xrfdb`:
+
+```powershell
+xrf-cli archive pack-patch target\xrfdb --target C:\work\mymod\gamedata `
+  --dest target\patch --name mypatch --xrfdb
+```
+
+### Choose between `.db` and `.xrfdb`
+
+An `.xrfdb` set is smaller, but a game does not load faster from it today. These are times for `xrf-game` opening the
+Zaton level without a window from the same gamedata in each form, with nothing cached, the median of three runs on an
+Apple M3 Pro with an internal SSD:
+
+| Gamedata            | Size on disk | Mounting | Level opened |
+| ------------------- | ------------ | -------- | ------------ |
+| Loose files         | 5.50 GB      | 60 ms    | 1.33 s       |
+| `.db`               | 5.27 GB      | 30 ms    | 1.33 s       |
+| `.xrfdb`            | 3.79 GB      | 10 ms    | 1.30 s       |
+| `.xrfdb`, `--store` | 5.22 GB      | 10 ms    | 1.26 s       |
+
+Repeated runs varied by 30 to 100 ms, so the four open the level in the same time. `.xrfdb` mounts in a third of the
+time `.db` takes, and a load from it reads 0.67 as many bytes from the disk, but most of the load is spent building the
+level's collision, which no archive format changes.
+
+Packing `.xrfdb` takes longer, because every file is compressed: about 14 s for 5 GB of gamedata, where `.db` took 3 to
+5 s and `.xrfdb --store` about 2.4 s, on the same machine with 12 workers.
+
+Choose `.xrfdb` for a game run by `xrf-game` or data read only by the XRF tools, where a set about 0.7 of the size of
+`.db` is worth the longer pack. Choose `.db` for anything the X-Ray engine loads and for mods shared with players of
+other builds.
+
 ## Build a patch
 
-`archive pack-patch` creates `.db` volumes containing added and modified files. To package edits from a game's loose
-`gamedata\`, give the installation as the input:
+`archive pack-patch` creates `.db` volumes containing added and modified files, or `.xrfdb` volumes with `--xrfdb`. To
+package edits from a game's loose `gamedata\`, give the installation as the input:
 
 ```powershell
 xrf-cli archive pack-patch 'C:\Games\Anomaly' --dest target\patch --name mypatch
@@ -215,7 +280,7 @@ The three filter options are repeatable.
 ## Inspect or extract files
 
 For `info`, `list`, `find`, `extract`, and `verify`, the input may name one volume or a directory. A volume reads only
-that file; a directory reads all `.db` and `.xdb` volumes below it as one merged archive set.
+that file; a directory reads all `.db` and `.xdb` volumes below it, or all `.xrfdb` volumes, as one merged archive set.
 
 ```powershell
 # Check the number of volumes, entries, and their sizes.

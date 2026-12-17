@@ -81,66 +81,68 @@ xrf-cli archive list [OPTIONS] <path>
 
 ## `xrf-cli archive pack`
 
-Pack a directory into *.db archive volumes
+Pack a directory into *.db, *.xdb or *.xrfdb archive volumes
 
 ```txt
 xrf-cli archive pack [OPTIONS] <path>
 ```
 
-| Option                                                       | Required | Default    | Description                                                                                                    |
-| ------------------------------------------------------------ | -------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
-| `<path>`                                                     | yes      |            | Directory to pack, normally a gamedata root                                                                    |
-| `--config <config>`                                          |          |            | Path to a packing configuration describing what to include, as *.ltx or *.json                                 |
-| `--include-file <include-file>...`                           |          |            | File to pack, named relative to the source, repeatable                                                         |
-| `--include-directory <include-directory>...`                 |          |            | Directory to pack with everything below it, relative to the source, repeatable                                 |
-| `--include-directory-shallow <include-directory-shallow>...` |          |            | Directory whose own files are packed while its subdirectories only get listed, repeatable                      |
-| `--exclude-directory <exclude-directory>...`                 |          |            | Directory to leave out along with everything below it, repeatable                                              |
-| `--exclude-directory-shallow <exclude-directory-shallow>...` |          |            | Directory to leave out while its contents still pack, repeatable                                               |
-| `--exclude-extension <exclude-extension>...`                 |          |            | Extension pattern that keeps a file out, such as *.txt, repeatable                                             |
-| `--no-skip-list`                                             |          |            | Keep editor and source leftovers the engine build normally drops                                               |
-| `-d, --dest <dest>`                                          |          | `packed`   | Directory the volumes are written to                                                                           |
-| `-n, --name <name>`                                          |          | `gamedata` | Base name of the volumes, written as &lt;name&gt;.db0, &lt;name&gt;.db1 and so on                              |
-| `--header <header>...`                                       |          |            | Header entry written into the archive as &lt;key&gt;=&lt;value&gt;, repeatable, merged over the default header |
-| `--store`                                                    |          |            | Store every file instead of compressing what the engine expects compressed                                     |
-| `--max-size <max-size>`                                      |          |            | Maximum volume size in megabytes, from 1 to 1900                                                               |
-| `--oversized-volumes`                                        |          |            | Let --max-size exceed 1900 MB, which only an engine fork that raised XRP_MAX_SIZE can mount                    |
-| `--xdb`                                                      |          |            | Write volumes with the xdb extension                                                                           |
-| `-f, --force`                                                |          |            | Replace volumes of the same set the destination already holds                                                  |
-| `-s, --silent`                                               |          |            | Turn off logging                                                                                               |
-| `-v, --verbose`                                              |          |            | Turn on verbose logging                                                                                        |
-| `--json`                                                     |          |            | Write the run's JSON report to stdout, moving human output to stderr                                           |
-| `--report <PATH>`                                            |          |            | Write the run's JSON report to a file                                                                          |
+| Option                                                       | Required | Default    | Description                                                                                                      |
+| ------------------------------------------------------------ | -------- | ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| `<path>`                                                     | yes      |            | Directory to pack, normally a gamedata root                                                                      |
+| `--config <config>`                                          |          |            | Path to a packing configuration describing what to include, as *.ltx or *.json                                   |
+| `--include-file <include-file>...`                           |          |            | File to pack, named relative to the source, repeatable                                                           |
+| `--include-directory <include-directory>...`                 |          |            | Directory to pack with everything below it, relative to the source, repeatable                                   |
+| `--include-directory-shallow <include-directory-shallow>...` |          |            | Directory whose own files are packed while its subdirectories only get listed, repeatable                        |
+| `--exclude-directory <exclude-directory>...`                 |          |            | Directory to leave out along with everything below it, repeatable                                                |
+| `--exclude-directory-shallow <exclude-directory-shallow>...` |          |            | Directory to leave out while its contents still pack, repeatable                                                 |
+| `--exclude-extension <exclude-extension>...`                 |          |            | Extension pattern that keeps a file out, such as *.txt, repeatable                                               |
+| `--no-skip-list`                                             |          |            | Keep editor and source leftovers the engine build normally drops                                                 |
+| `-d, --dest <dest>`                                          |          | `packed`   | Directory the volumes are written to                                                                             |
+| `-n, --name <name>`                                          |          | `gamedata` | Base name of the volumes: &lt;name&gt;.db for one, &lt;name&gt;.db0, &lt;name&gt;.db1 and so on for several      |
+| `--header <header>...`                                       |          |            | Header entry written into the archive as &lt;key&gt;=&lt;value&gt;, repeatable, merged over the default header   |
+| `--store`                                                    |          |            | Store every file as it is, compressing none                                                                      |
+| `--max-size <max-size>`                                      |          |            | Maximum volume size in megabytes, from 1 to 1900; --xrfdb volumes have no maximum unless given one here          |
+| `--oversized-volumes`                                        |          |            | Let --max-size exceed 1900 MB, which only an engine fork that raised XRP_MAX_SIZE can mount                      |
+| `--xdb`                                                      |          |            | Write volumes with the xdb extension                                                                             |
+| `--xrfdb`                                                    |          |            | Write *.xrfdb volumes, compressed throughout, which the native game and these tools read and the engine does not |
+| `-f, --force`                                                |          |            | Replace volumes of the same set the destination already holds                                                    |
+| `-s, --silent`                                               |          |            | Turn off logging                                                                                                 |
+| `-v, --verbose`                                              |          |            | Turn on verbose logging                                                                                          |
+| `--json`                                                     |          |            | Write the run's JSON report to stdout, moving human output to stderr                                             |
+| `--report <PATH>`                                            |          |            | Write the run's JSON report to a file                                                                            |
 
 ## `xrf-cli archive pack-patch`
 
-Pack what a gamedata tree changes about an installation into overriding *.db archive volumes
+Pack what a gamedata tree changes about an installation into overriding archive volumes: *.db, *.xdb or *.xrfdb
 
 ```txt
 xrf-cli archive pack-patch [OPTIONS] <path>
 ```
 
-| Option                                       | Required | Default  | Description                                                                                                    |
-| -------------------------------------------- | -------- | -------- | -------------------------------------------------------------------------------------------------------------- |
-| `<path>`                                     | yes      |          | What to patch: an installation, a directory of volumes, or a gamedata tree                                     |
-| `--target <target>`                          |          |          | Tree the patch delivers; omit to use the loose gamedata of the input itself                                    |
-| `--dry-run`                                  |          |          | Report the difference and write no volumes                                                                     |
-| `--config <config>`                          |          |          | Path to a patching configuration describing the comparison scope and header, as *.ltx or *.json                |
-| `--include <include>...`                     |          |          | Logical prefix the comparison is restricted to, such as configs, repeatable                                    |
-| `--ignore <ignore>...`                       |          |          | Logical prefix dropped from the comparison, repeatable                                                         |
-| `--exclude-extension <exclude-extension>...` |          |          | Extension pattern that keeps a file out of the comparison, such as *.txt, repeatable                           |
-| `--verify-payload`                           |          |          | Confirm every checksum match by comparing the payloads themselves                                              |
-| `-d, --dest <dest>`                          |          | `packed` | Directory the volumes are written to                                                                           |
-| `-n, --name <name>`                          |          | `patch`  | Base name of the volumes, written as &lt;name&gt;.db0, &lt;name&gt;.db1 and so on                              |
-| `--header <header>...`                       |          |          | Header entry written into the archive as &lt;key&gt;=&lt;value&gt;, repeatable, merged over the default header |
-| `--store`                                    |          |          | Store every file instead of compressing what the engine expects compressed                                     |
-| `--max-size <max-size>`                      |          |          | Maximum volume size in megabytes, from 1 to 1900                                                               |
-| `--oversized-volumes`                        |          |          | Let --max-size exceed 1900 MB, which only an engine fork that raised XRP_MAX_SIZE can mount                    |
-| `--xdb`                                      |          |          | Write volumes with the xdb extension                                                                           |
-| `-f, --force`                                |          |          | Replace volumes of the same set the destination already holds                                                  |
-| `-s, --silent`                               |          |          | Turn off logging                                                                                               |
-| `-v, --verbose`                              |          |          | Turn on verbose logging                                                                                        |
-| `--json`                                     |          |          | Write the run's JSON report to stdout, moving human output to stderr                                           |
-| `--report <PATH>`                            |          |          | Write the run's JSON report to a file                                                                          |
+| Option                                       | Required | Default  | Description                                                                                                      |
+| -------------------------------------------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `<path>`                                     | yes      |          | What to patch: an installation, a directory of volumes, or a gamedata tree                                       |
+| `--target <target>`                          |          |          | Tree the patch delivers; omit to use the loose gamedata of the input itself                                      |
+| `--dry-run`                                  |          |          | Report the difference and write no volumes                                                                       |
+| `--config <config>`                          |          |          | Path to a patching configuration describing the comparison scope and header, as *.ltx or *.json                  |
+| `--include <include>...`                     |          |          | Logical prefix the comparison is restricted to, such as configs, repeatable                                      |
+| `--ignore <ignore>...`                       |          |          | Logical prefix dropped from the comparison, repeatable                                                           |
+| `--exclude-extension <exclude-extension>...` |          |          | Extension pattern that keeps a file out of the comparison, such as *.txt, repeatable                             |
+| `--verify-payload`                           |          |          | Confirm every checksum match by comparing the payloads themselves                                                |
+| `-d, --dest <dest>`                          |          | `packed` | Directory the volumes are written to                                                                             |
+| `-n, --name <name>`                          |          | `patch`  | Base name of the volumes: &lt;name&gt;.db for one, &lt;name&gt;.db0, &lt;name&gt;.db1 and so on for several      |
+| `--header <header>...`                       |          |          | Header entry written into the archive as &lt;key&gt;=&lt;value&gt;, repeatable, merged over the default header   |
+| `--store`                                    |          |          | Store every file as it is, compressing none                                                                      |
+| `--max-size <max-size>`                      |          |          | Maximum volume size in megabytes, from 1 to 1900; --xrfdb volumes have no maximum unless given one here          |
+| `--oversized-volumes`                        |          |          | Let --max-size exceed 1900 MB, which only an engine fork that raised XRP_MAX_SIZE can mount                      |
+| `--xdb`                                      |          |          | Write volumes with the xdb extension                                                                             |
+| `--xrfdb`                                    |          |          | Write *.xrfdb volumes, compressed throughout, which the native game and these tools read and the engine does not |
+| `-f, --force`                                |          |          | Replace volumes of the same set the destination already holds                                                    |
+| `-s, --silent`                               |          |          | Turn off logging                                                                                                 |
+| `-v, --verbose`                              |          |          | Turn on verbose logging                                                                                          |
+| `--json`                                     |          |          | Write the run's JSON report to stdout, moving human output to stderr                                             |
+| `--report <PATH>`                            |          |          | Write the run's JSON report to a file                                                                            |
 
 ## `xrf-cli archive unpack`
 
@@ -165,7 +167,7 @@ xrf-cli archive unpack [OPTIONS] <path>
 
 ## `xrf-cli archive verify`
 
-Read every archive payload and verify decompression and CRC checks
+Read every archive payload and check that it decompresses to the contents its CRC was taken of
 
 ```txt
 xrf-cli archive verify [OPTIONS] <path>
