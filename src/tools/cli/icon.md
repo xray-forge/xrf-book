@@ -72,7 +72,11 @@ The native XRF game draws the item so. The command does only when asked:
 xrf-cli icon render-items ./gamedata --dest ./icons --use-config
 ```
 
-Without `--use-config` the sections are left aside, and a warning counts the items that name one. The view and look
+Write `inv_icon_render = none` for an item that should keep the picture it has, such as an outfit whose model is a
+folded bundle. The game then never draws it from its model, and `--use-config` leaves it out. An item that says nothing
+is drawn from the default view of its sort. Left empty, the key clears an inherited one.
+
+Without `--use-config` the sections are left aside, and a warning counts the items that say something. The view and look
 flags apply to every item drawn and win over its section.
 
 | Key                                               | Value                                                     |

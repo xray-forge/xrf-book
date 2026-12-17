@@ -30,9 +30,11 @@ Schema section names must start with `$`. A game config section selects its sche
 | `name = tuple:f32,f32,f32`  | Tuple with fixed element types.              |
 | `name = enum:on,off`        | Value must be one of the listed enum values. |
 | `name = section`            | Value should reference a section.            |
+| `name = section:none`       | As `section`, or one of the listed words.    |
 | `* = tuple:f32,f32,f32,f32` | Wildcard rule for arbitrary field names.     |
 
-Optional marker `?` can be combined with arrays, enums, tuples, and section references.
+Optional marker `?` can be combined with arrays, enums, tuples, and section references. An optional section reference
+may also be left empty, which clears an inherited one.
 
 ## Available types
 
