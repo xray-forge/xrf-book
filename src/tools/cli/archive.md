@@ -323,6 +323,9 @@ An unpack into a directory that already holds any file the archive would write, 
 before anything is written. `--force` writes over those files and leaves the others in the directory alone. `extract`
 takes `--force` the same way for its output file or directory.
 
+New files are put in place together, once all of them are written and checked. A damaged archive or a full disk leaves
+the files already there as they were, so a forced run needs free space for the new files beside the old ones.
+
 ### Unpacking speed and memory
 
 These results use the same measurement method. The default run uses the available worker count; `-j 1` is the
