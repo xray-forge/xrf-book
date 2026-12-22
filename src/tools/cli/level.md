@@ -285,10 +285,10 @@ neither.
 
 `level compile` and `level decompile` take `-j` to bound how many cores they use, `auto` (every one) by default.
 
-The GPU traces on Vulkan, or on D3D12 where DXC's `dxc/dxcompiler.dll` stands beside the CLI; either needs a GPU with
-ray tracing. Each step's line names what traced its rays, and the report its `tracedOn`; where `auto` fell back to the
-CPU, a warning says why no GPU could. How closely the GPU's results follow the CPU's is given with the light and details
-steps.
+The GPU traces on Vulkan, or on D3D12 where DXC's `bin/dxcompiler.dll` stands beside the CLI, as in the Windows release;
+either needs a GPU with ray tracing. A CLI built with `--no-default-features` has no GPU backend and traces on the CPU.
+Each step's line names what traced its rays, and the report its `tracedOn`; where `auto` fell back to the CPU, a warning
+says why no GPU could. How closely the GPU's results follow the CPU's is given with the light and details steps.
 
 ### Geometry
 
