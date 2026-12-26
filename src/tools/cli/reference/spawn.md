@@ -6,33 +6,33 @@
 
 ## `xrf-cli spawn build`
 
-Build a game spawn from a gamedata root's levels, as SDK 0.7's xrAI -s does: each level's level.ai, level.spawn and
-level.game into one spawn with the game graph, its cross tables, the entities, artefact points and patrols. The same
-levels give the same file
+Build a game spawn from the levels of a gamedata root, as xrAI -s of SDK 0.7 does. It joins each level's level.ai,
+level.spawn and level.game into one spawn with the game graph, its cross tables, the entities, artefact points and
+patrols. The same levels always give the same file
 
 ```txt
 xrf-cli spawn build [OPTIONS] <path>
 ```
 
-| Option                        | Required | Default | Description                                                                                                                                                                                                  |
-| ----------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `<path>`                      | yes      |         | Gamedata root holding configs/game_levels.ltx, and by default the levels' directories under levels/ and the spawn written under spawns/                                                                      |
-| `--levels-root <levels-root>` |          |         | Directory holding the levels' directories; by default levels/ under the gamedata root                                                                                                                        |
-| `-d, --dest <dest>`           |          |         | The .spawn file to write; by default spawns/all.spawn under the gamedata root, the game's own                                                                                                                |
-| `--levels <levels>...`        |          |         | Levels to build, by directory name, comma-separated or repeated; by default every level the game lists whose directory holds level.ai, level.spawn and level.game. Accepts multiple values separated by `,`. |
-| `--start <start>`             |          |         | Level the actor starts on, where it is not the actor's own: it moves to that level's first game vertex                                                                                                       |
-| `--strict-separators`         |          |         | Refuse the build where a restrictor flagged for the separator check cuts an AI map apart, rather than report it                                                                                              |
-| `-f, --force`                 |          |         | Overwrite the spawn where its directory already holds it, the name compared without case                                                                                                                     |
-| `-j, --jobs <JOBS>`           |          | `auto`  | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                                                                                                                             |
-| `--dltx`                      |          |         | Resolve configs with the Monolith/Anomaly DLTX patch dialect, applying mod_&lt;base&gt;_*.ltx files                                                                                                          |
-| `-s, --silent`                |          |         | Turn off logging                                                                                                                                                                                             |
-| `-v, --verbose`               |          |         | Turn on verbose logging                                                                                                                                                                                      |
-| `--json`                      |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                                                                                         |
-| `--report <PATH>`             |          |         | Write the run's JSON report to a file                                                                                                                                                                        |
+| Option                        | Required | Default | Description                                                                                                                                                                                                 |
+| ----------------------------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`                      | yes      |         | Gamedata root with configs/game_levels.ltx. By default it also holds the levels, under levels/, and the written spawn, under spawns/                                                                        |
+| `--levels-root <levels-root>` |          |         | Directory of the levels' directories. levels/ under the gamedata root by default                                                                                                                            |
+| `-d, --dest <dest>`           |          |         | Path of the .spawn file to write. The game's own spawns/all.spawn under the gamedata root by default                                                                                                        |
+| `--levels <levels>...`        |          |         | Levels to build, by directory name, comma-separated or repeated. By default, every level the game lists whose directory has level.ai, level.spawn and level.game. Accepts multiple values separated by `,`. |
+| `--start <start>`             |          |         | Level the actor starts on, if not their own. The actor moves to that level's first game vertex                                                                                                              |
+| `--strict-separators`         |          |         | Refuse the build if a restrictor flagged for the separator check cuts an AI map apart, instead of only reporting it                                                                                         |
+| `-f, --force`                 |          |         | Overwrite an existing spawn, matching its name in any case                                                                                                                                                  |
+| `-j, --jobs <JOBS>`           |          | `auto`  | Number of parallel workers: 'auto', a count, or a share of the machine such as '50%'                                                                                                                        |
+| `--dltx`                      |          |         | Resolve configs with DLTX, the extended engine's patch dialect, which applies mod_&lt;base&gt;_*.ltx files                                                                                                  |
+| `-s, --silent`                |          |         | Turn off logging                                                                                                                                                                                            |
+| `-v, --verbose`               |          |         | Turn on verbose logging                                                                                                                                                                                     |
+| `--json`                      |          |         | Write the run's JSON report to stdout and human output to stderr                                                                                                                                            |
+| `--report <PATH>`             |          |         | Write the run's JSON report to a file                                                                                                                                                                       |
 
 ## `xrf-cli spawn info`
 
-Print what a spawn file holds
+Print the contents of a spawn file
 
 ```txt
 xrf-cli spawn info [OPTIONS] <path>
@@ -40,10 +40,10 @@ xrf-cli spawn info [OPTIONS] <path>
 
 | Option            | Required | Default | Description                                                          |
 | ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to a game spawn such as all.spawn, or to a level's level.spawn  |
+| `<path>`          | yes      |         | Path to a game spawn, such as all.spawn, or to a level's level.spawn |
 | `-s, --silent`    |          |         | Turn off logging                                                     |
 | `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr     |
 | `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
 
 ## `xrf-cli spawn pack`
@@ -54,51 +54,51 @@ Pack an unpacked spawn file directory into one *.spawn
 xrf-cli spawn pack [OPTIONS] --dest <dest> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Unpacked spawn file directory                                               |
-| `-d, --dest <dest>` | yes      |         | Packed *.spawn written                                                      |
-| `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Unpacked spawn file directory                                    |
+| `-d, --dest <dest>` | yes      |         | Path of the packed *.spawn to write                              |
+| `-f, --force`       |          |         | Replace an existing destination once the new one is ready        |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli spawn repack`
 
-Read a *.spawn and write it packed again
+Read a packed *.spawn and write it packed again
 
 ```txt
 xrf-cli spawn repack [OPTIONS] --dest <dest> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Packed *.spawn                                                              |
-| `-d, --dest <dest>` | yes      |         | Repacked *.spawn written                                                    |
-| `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Packed *.spawn                                                   |
+| `-d, --dest <dest>` | yes      |         | Path of the repacked *.spawn to write                            |
+| `-f, --force`       |          |         | Replace an existing destination once the new one is ready        |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli spawn re-unpack`
 
-Read an unpacked spawn file directory and write it unpacked again
+Read an unpacked spawn file directory and write it as another unpacked directory
 
 ```txt
 xrf-cli spawn re-unpack [OPTIONS] --dest <dest> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Unpacked spawn file directory                                               |
-| `-d, --dest <dest>` | yes      |         | Directory the re-unpacked spawn file is written to                          |
-| `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Unpacked spawn file directory                                    |
+| `-d, --dest <dest>` | yes      |         | Directory to write the re-unpacked spawn file into               |
+| `-f, --force`       |          |         | Replace an existing destination once the new one is ready        |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli spawn unpack`
 
@@ -108,31 +108,31 @@ Unpack a *.spawn into a directory of text files
 xrf-cli spawn unpack [OPTIONS] --dest <dest> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Packed *.spawn                                                              |
-| `-d, --dest <dest>` | yes      |         | Directory the unpacked spawn file is written to                             |
-| `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Packed *.spawn                                                   |
+| `-d, --dest <dest>` | yes      |         | Directory to write the unpacked spawn file into                  |
+| `-f, --force`       |          |         | Replace an existing destination once the new one is ready        |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli spawn verify`
 
-Verify that a *.spawn reads
+Verify that a *.spawn can be read
 
 ```txt
 xrf-cli spawn verify [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Packed *.spawn, or its unpacked directory with --unpacked            |
-| `-u, --unpacked`  |          |         | Read the path as an unpacked spawn file directory                    |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | Packed *.spawn, or its unpacked directory with --unpacked        |
+| `-u, --unpacked`  |          |         | Read the path as an unpacked spawn file directory                |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 <!-- ANCHOR_END: commands -->

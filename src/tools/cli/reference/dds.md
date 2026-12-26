@@ -6,89 +6,89 @@
 
 ## `xrf-cli dds convert`
 
-Re-encode a DDS file into another format, with its mip chain rebuilt
+Re-encode a DDS file into another format and rebuild its mip chain
 
 ```txt
 xrf-cli dds convert [OPTIONS] --dest <dest> --format <format> <path>
 ```
 
-| Option                      | Required | Default  | Description                                                                                                                                                                                                                                     |
-| --------------------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`                    | yes      |          | Path of the dds file to read                                                                                                                                                                                                                    |
-| `-d, --dest <dest>`         | yes      |          | Path of the dds file to write                                                                                                                                                                                                                   |
-| `--format <format>`         | yes      |          | Format to write, of the five worth offering for an X-Ray texture. Possible values: `bc1`, `bc2`, `bc3`, `rgba8`, `bc7`.                                                                                                                         |
-| `--mip-filter <mip-filter>` |          | `kaiser` | Kernel the mip chain is reduced with, from the X-Ray converter's own family. Possible values: `point`, `box`, `triangle`, `quadratic`, `cubic`, `catrom`, `mitchell`, `gaussian`, `sinc`, `bessel`, `hanning`, `hamming`, `blackman`, `kaiser`. |
-| `--quality <quality>`       |          | `slow`   | How hard the encoder works; `slow` costs seconds on BC7 and pennies on the rest. Possible values: `fast`, `normal`, `slow`.                                                                                                                     |
-| `--no-mipmaps`              |          |          | Write only the base level, for a texture the engine never minifies                                                                                                                                                                              |
-| `--compare`                 |          |          | Also report what every other candidate format would have cost, which is four more encodes                                                                                                                                                       |
-| `-s, --silent`              |          |          | Turn off logging                                                                                                                                                                                                                                |
-| `-v, --verbose`             |          |          | Turn on verbose logging                                                                                                                                                                                                                         |
-| `--json`                    |          |          | Write the run's JSON report to stdout, moving human output to stderr                                                                                                                                                                            |
-| `--report <PATH>`           |          |          | Write the run's JSON report to a file                                                                                                                                                                                                           |
+| Option                      | Required | Default  | Description                                                                                                                                                                                                                              |
+| --------------------------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`                    | yes      |          | Path to the DDS file to read                                                                                                                                                                                                             |
+| `-d, --dest <dest>`         | yes      |          | Path of the DDS file to write                                                                                                                                                                                                            |
+| `--format <format>`         | yes      |          | Format to write, one of the five that suit X-Ray textures. Possible values: `bc1`, `bc2`, `bc3`, `rgba8`, `bc7`.                                                                                                                         |
+| `--mip-filter <mip-filter>` |          | `kaiser` | Filter that reduces each mip level, one of the X-Ray converter's own. Possible values: `point`, `box`, `triangle`, `quadratic`, `cubic`, `catrom`, `mitchell`, `gaussian`, `sinc`, `bessel`, `hanning`, `hamming`, `blackman`, `kaiser`. |
+| `--quality <quality>`       |          | `slow`   | Encoder effort. `slow` adds seconds for BC7 and little for the other formats. Possible values: `fast`, `normal`, `slow`.                                                                                                                 |
+| `--no-mipmaps`              |          |          | Write only the base level, for a texture the engine never minifies                                                                                                                                                                       |
+| `--compare`                 |          |          | Also report the cost of every other candidate format, which takes four more encodes                                                                                                                                                      |
+| `-s, --silent`              |          |          | Turn off logging                                                                                                                                                                                                                         |
+| `-v, --verbose`             |          |          | Turn on verbose logging                                                                                                                                                                                                                  |
+| `--json`                    |          |          | Write the run's JSON report to stdout and human output to stderr                                                                                                                                                                         |
+| `--report <PATH>`           |          |          | Write the run's JSON report to a file                                                                                                                                                                                                    |
 
 ## `xrf-cli dds crop`
 
-Crop a rectangular region out of a DDS file into a new DDS file
+Crop a rectangular region of a DDS file into a new DDS file
 
 ```txt
 xrf-cli dds crop [OPTIONS] --dest <dest> --x <x> --y <y> --width <width> --height <height> <path>
 ```
 
-| Option                      | Required | Default | Description                                                                                     |
-| --------------------------- | -------- | ------- | ----------------------------------------------------------------------------------------------- |
-| `<path>`                    | yes      |         | Path to the dds file to read the region from                                                    |
-| `-d, --dest <dest>`         | yes      |         | Path of the dds file to write                                                                   |
-| `--x <x>`                   | yes      |         | Left edge of the region, in pixels                                                              |
-| `--y <y>`                   | yes      |         | Top edge of the region, in pixels                                                               |
-| `--width <width>`           | yes      |         | Width of the region, in pixels                                                                  |
-| `--height <height>`         | yes      |         | Height of the region, in pixels                                                                 |
-| `--fit-width <fit-width>`   |          |         | Scale the cropped region to this width, preserving aspect and letterboxing                      |
-| `--fit-height <fit-height>` |          |         | Scale the cropped region to this height, preserving aspect and letterboxing                     |
-| `-f, --force`               |          |         | Overwrite the dds file where it already exists; without it, one there is refused before reading |
-| `-s, --silent`              |          |         | Turn off logging                                                                                |
-| `-v, --verbose`             |          |         | Turn on verbose logging                                                                         |
-| `--json`                    |          |         | Write the run's JSON report to stdout, moving human output to stderr                            |
-| `--report <PATH>`           |          |         | Write the run's JSON report to a file                                                           |
+| Option                      | Required | Default | Description                                                                                          |
+| --------------------------- | -------- | ------- | ---------------------------------------------------------------------------------------------------- |
+| `<path>`                    | yes      |         | Path to the DDS file to read                                                                         |
+| `-d, --dest <dest>`         | yes      |         | Path of the DDS file to write                                                                        |
+| `--x <x>`                   | yes      |         | Left edge of the region, in pixels                                                                   |
+| `--y <y>`                   | yes      |         | Top edge of the region, in pixels                                                                    |
+| `--width <width>`           | yes      |         | Width of the region, in pixels                                                                       |
+| `--height <height>`         | yes      |         | Height of the region, in pixels                                                                      |
+| `--fit-width <fit-width>`   |          |         | Width to scale the region to, letterboxed to keep its aspect ratio                                   |
+| `--fit-height <fit-height>` |          |         | Height to scale the region to, letterboxed to keep its aspect ratio                                  |
+| `-f, --force`               |          |         | Overwrite an existing DDS file. Without it, an existing file stops the run before the source is read |
+| `-s, --silent`              |          |         | Turn off logging                                                                                     |
+| `-v, --verbose`             |          |         | Turn on verbose logging                                                                              |
+| `--json`                    |          |         | Write the run's JSON report to stdout and human output to stderr                                     |
+| `--report <PATH>`           |          |         | Write the run's JSON report to a file                                                                |
 
 ## `xrf-cli dds info`
 
-Print what a DDS file holds
+Print the contents of a DDS file
 
 ```txt
 xrf-cli dds info [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to dds file                                                     |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to the DDS file                                             |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli dds make-bump`
 
-Generate the `_bump` and `_bump#` pair a bumped surface binds, from a height map
+Generate the `_bump` and `_bump#` textures of a bumped surface from a height map
 
 ```txt
 xrf-cli dds make-bump [OPTIONS] --dest <dest> <path>
 ```
 
-| Option                              | Required | Default | Description                                                                                                                                                                                                                                     |
-| ----------------------------------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`                            | yes      |         | Path of the height map the relief is read from, averaged across its colour channels                                                                                                                                                             |
-| `-d, --dest <dest>`                 | yes      |         | Path of the texture the pair belongs to, without the `_bump` suffix or an extension                                                                                                                                                             |
-| `--gloss-alpha`                     |          |         | Read the gloss from the height map's own alpha, where the SDK's bump source carries it                                                                                                                                                          |
-| `--gloss <gloss>`                   |          |         | Path of a gloss mask, averaged across its colour channels                                                                                                                                                                                       |
-| `--gloss-constant <gloss-constant>` |          |         | One gloss level for the whole surface, from 0 to 1, for a texture with no mask                                                                                                                                                                  |
-| `--normal-map <normal-map>`         |          |         | Path of a normal map to use instead of deriving one from the height, of the same size                                                                                                                                                           |
-| `--mip-filter <mip-filter>`         |          | `box`   | Kernel the mip chain is reduced with, from the X-Ray converter's own family. Possible values: `point`, `box`, `triangle`, `quadratic`, `cubic`, `catrom`, `mitchell`, `gaussian`, `sinc`, `bessel`, `hanning`, `hamming`, `blackman`, `kaiser`. |
-| `--quality <quality>`               |          | `slow`  | How hard the encoder works; `slow` costs seconds on BC7 and pennies on the rest. Possible values: `fast`, `normal`, `slow`.                                                                                                                     |
-| `--virtual-height <virtual-height>` |          | `0.05`  | Relief depth the normals are derived at, `bump_virtual_height` of the descriptor                                                                                                                                                                |
-| `--format <format>`                 |          | `bc3`   | Format both halves are written in, the error plane measured against it; `bc7` loads on DX11 only, and a rebuild from the descriptor writes `bc3` again. Possible values: `bc3`, `bc7`.                                                          |
-| `-s, --silent`                      |          |         | Turn off logging                                                                                                                                                                                                                                |
-| `-v, --verbose`                     |          |         | Turn on verbose logging                                                                                                                                                                                                                         |
-| `--json`                            |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                                                                                                                            |
-| `--report <PATH>`                   |          |         | Write the run's JSON report to a file                                                                                                                                                                                                           |
+| Option                              | Required | Default | Description                                                                                                                                                                                                                              |
+| ----------------------------------- | -------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`                            | yes      |         | Path to the height map, whose colour channels are averaged                                                                                                                                                                               |
+| `-d, --dest <dest>`                 | yes      |         | Path of the texture the pair belongs to, without the `_bump` suffix and the extension                                                                                                                                                    |
+| `--gloss-alpha`                     |          |         | Read the gloss from the height map's alpha channel, where the SDK's bump sources store it                                                                                                                                                |
+| `--gloss <gloss>`                   |          |         | Path to a gloss mask, whose colour channels are averaged                                                                                                                                                                                 |
+| `--gloss-constant <gloss-constant>` |          |         | Gloss of the whole surface from 0 to 1, for a texture without a mask                                                                                                                                                                     |
+| `--normal-map <normal-map>`         |          |         | Path to a normal map to use instead of deriving one from the height map. Both must have the same size                                                                                                                                    |
+| `--mip-filter <mip-filter>`         |          | `box`   | Filter that reduces each mip level, one of the X-Ray converter's own. Possible values: `point`, `box`, `triangle`, `quadratic`, `cubic`, `catrom`, `mitchell`, `gaussian`, `sinc`, `bessel`, `hanning`, `hamming`, `blackman`, `kaiser`. |
+| `--quality <quality>`               |          | `slow`  | Encoder effort. `slow` adds seconds for BC7 and little for the other formats. Possible values: `fast`, `normal`, `slow`.                                                                                                                 |
+| `--virtual-height <virtual-height>` |          | `0.05`  | Relief depth used to derive the normals, the descriptor's `bump_virtual_height`                                                                                                                                                          |
+| `--format <format>`                 |          | `bc3`   | Format of both textures. The error in `_bump#` is measured against it. `bc7` loads on DX11 only, and a rebuild from the descriptor writes `bc3` again. Possible values: `bc3`, `bc7`.                                                    |
+| `-s, --silent`                      |          |         | Turn off logging                                                                                                                                                                                                                         |
+| `-v, --verbose`                     |          |         | Turn on verbose logging                                                                                                                                                                                                                  |
+| `--json`                            |          |         | Write the run's JSON report to stdout and human output to stderr                                                                                                                                                                         |
+| `--report <PATH>`                   |          |         | Write the run's JSON report to a file                                                                                                                                                                                                    |
 
 <!-- ANCHOR_END: commands -->

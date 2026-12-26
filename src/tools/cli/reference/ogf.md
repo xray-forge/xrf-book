@@ -6,57 +6,57 @@
 
 ## `xrf-cli ogf fix`
 
-Rewrite OGF visuals into well-formed bytes, changing nothing the engine reads
+Rewrite OGF visuals into well-formed bytes without changing anything the engine reads
 
 ```txt
 xrf-cli ogf fix [OPTIONS] <path>
 ```
 
-| Option              | Required | Default | Description                                                                                          |
-| ------------------- | -------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Path to an ogf file or a directory to sweep                                                          |
-| `-d, --dest <dest>` |          |         | Path to the resulting ogf file, defaults to in place rewrite of the source file; not for a directory |
-| `--dry-run`         |          |         | Report what would change and how many bytes would go without writing any file                        |
-| `-j, --jobs <JOBS>` |          | `auto`  | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                     |
-| `-s, --silent`      |          |         | Turn off logging                                                                                     |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                                              |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr                                 |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                                                |
+| Option              | Required | Default | Description                                                                            |
+| ------------------- | -------- | ------- | -------------------------------------------------------------------------------------- |
+| `<path>`            | yes      |         | Path to an OGF file, or to a directory of them                                         |
+| `-d, --dest <dest>` |          |         | Path of the OGF file to write. The source file by default. Not allowed for a directory |
+| `--dry-run`         |          |         | Report the changes and the number of dropped bytes without writing any file            |
+| `-j, --jobs <JOBS>` |          | `auto`  | Number of parallel workers: 'auto', a count, or a share of the machine such as '50%'   |
+| `-s, --silent`      |          |         | Turn off logging                                                                       |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                                                |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr                       |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                                  |
 
 ## `xrf-cli ogf info`
 
-Print what an OGF visual holds
+Print the contents of an OGF visual
 
 ```txt
 xrf-cli ogf info [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to the OGF file                                                 |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to the OGF file                                             |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli ogf patch-motion-refs`
 
-Rewrite the motion refs of an OGF visual
+Rewrite the motion references of an OGF visual
 
 ```txt
 xrf-cli ogf patch-motion-refs [OPTIONS] --refs <refs> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Path to ogf file                                                            |
-| `-d, --dest <dest>` |          |         | Path to resulting ogf file, defaults to in place rewrite of the source file |
-| `--refs <refs>...`  | yes      |         | Motion ref to store in the ogf file. Repeat to store several, in order      |
-| `--dry-run`         |          |         | Validate the rewrite and report the result without writing any file         |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                        |
+| ------------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `<path>`            | yes      |         | Path to the OGF file                                               |
+| `-d, --dest <dest>` |          |         | Path of the OGF file to write. The source file by default          |
+| `--refs <refs>...`  | yes      |         | Motion reference to store. Repeat to store several, in order       |
+| `--dry-run`         |          |         | Validate the change and report the result without writing any file |
+| `-s, --silent`      |          |         | Turn off logging                                                   |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                            |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr   |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                              |
 
 ## `xrf-cli ogf patch-texture-refs`
 
@@ -66,17 +66,17 @@ Rename a texture reference of an OGF visual
 xrf-cli ogf patch-texture-refs [OPTIONS] --from <from> --to <to> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Path to ogf file                                                            |
-| `-d, --dest <dest>` |          |         | Path to resulting ogf file, defaults to in place rewrite of the source file |
-| `--from <from>`     | yes      |         | Texture reference to rename, matched exactly                                |
-| `--to <to>`         | yes      |         | Texture reference to write in its place                                     |
-| `--dry-run`         |          |         | Validate the change and report the result without writing any file          |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                        |
+| ------------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `<path>`            | yes      |         | Path to the OGF file                                               |
+| `-d, --dest <dest>` |          |         | Path of the OGF file to write. The source file by default          |
+| `--from <from>`     | yes      |         | Texture reference to rename, matched exactly                       |
+| `--to <to>`         | yes      |         | New texture reference                                              |
+| `--dry-run`         |          |         | Validate the change and report the result without writing any file |
+| `-s, --silent`      |          |         | Turn off logging                                                   |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                            |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr   |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                              |
 
 ## `xrf-cli ogf verify`
 
@@ -86,13 +86,13 @@ Verify that OGF visuals can be packed for rendering
 xrf-cli ogf verify [OPTIONS] <path>
 ```
 
-| Option             | Required | Default | Description                                                                   |
-| ------------------ | -------- | ------- | ----------------------------------------------------------------------------- |
-| `<path>`           | yes      |         | Path to an ogf file or a directory to sweep                                   |
-| `--root <root>...` |          |         | Additional root searched for textures after the visual's own tree, repeatable |
-| `-s, --silent`     |          |         | Turn off logging                                                              |
-| `-v, --verbose`    |          |         | Turn on verbose logging                                                       |
-| `--json`           |          |         | Write the run's JSON report to stdout, moving human output to stderr          |
-| `--report <PATH>`  |          |         | Write the run's JSON report to a file                                         |
+| Option             | Required | Default | Description                                                         |
+| ------------------ | -------- | ------- | ------------------------------------------------------------------- |
+| `<path>`           | yes      |         | Path to an OGF file, or to a directory of them                      |
+| `--root <root>...` |          |         | Root to search for textures after the visual's own tree. Repeatable |
+| `-s, --silent`     |          |         | Turn off logging                                                    |
+| `-v, --verbose`    |          |         | Turn on verbose logging                                             |
+| `--json`           |          |         | Write the run's JSON report to stdout and human output to stderr    |
+| `--report <PATH>`  |          |         | Write the run's JSON report to a file                               |
 
 <!-- ANCHOR_END: commands -->

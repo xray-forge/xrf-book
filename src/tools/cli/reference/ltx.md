@@ -6,24 +6,24 @@
 
 ## `xrf-cli ltx find`
 
-Find where a section or field is written, declared or patched, across every config a project holds. A config that does
-not parse is reported as not searched, and the run fails, since it may hold the answer
+Find where a section or field is written, declared or patched, in every config of a project. A config that does not
+parse may hold a match, so it is reported as not searched and the run fails
 
 ```txt
 xrf-cli ltx find [OPTIONS] <--section <section>|--field <field>|--value <value>> <path>
 ```
 
-| Option                | Required | Default | Description                                                                                                                            |
-| --------------------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`              | yes      |         | Path to a directory with ltx files, or to a game installation root holding fsgame.ltx (fsgame_&lt;game&gt;.ltx in an Enhanced Edition) |
-| `--section <section>` |          |         | Section to find, without brackets or operation prefix. Matches the whole name in any case, as the engine lowercases section names      |
-| `--field <field>`     |          |         | Field to find, without operation prefix. Matches the whole name, case-sensitively                                                      |
-| `--value <value>`     |          |         | Text a written value must contain, case-sensitively                                                                                    |
-| `--dltx`              |          |         | Resolve configs with the Monolith/Anomaly DLTX patch dialect, applying mod_&lt;base&gt;_*.ltx files                                    |
-| `-s, --silent`        |          |         | Turn off logging                                                                                                                       |
-| `-v, --verbose`       |          |         | Turn on verbose logging                                                                                                                |
-| `--json`              |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                   |
-| `--report <PATH>`     |          |         | Write the run's JSON report to a file                                                                                                  |
+| Option                | Required | Default | Description                                                                                                                          |
+| --------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `<path>`              | yes      |         | Path to a directory with LTX files, or to a game installation root with fsgame.ltx (fsgame_&lt;game&gt;.ltx in an Enhanced Edition)  |
+| `--section <section>` |          |         | Section to find, without brackets or an operation prefix. Matches the whole name in any case, as the engine lowercases section names |
+| `--field <field>`     |          |         | Field to find, without an operation prefix. Matches the whole name, case-sensitively                                                 |
+| `--value <value>`     |          |         | Text a written value must contain, case-sensitively                                                                                  |
+| `--dltx`              |          |         | Resolve configs with DLTX, the extended engine's patch dialect, which applies mod_&lt;base&gt;_*.ltx files                           |
+| `-s, --silent`        |          |         | Turn off logging                                                                                                                     |
+| `-v, --verbose`       |          |         | Turn on verbose logging                                                                                                              |
+| `--json`              |          |         | Write the run's JSON report to stdout and human output to stderr                                                                     |
+| `--report <PATH>`     |          |         | Write the run's JSON report to a file                                                                                                |
 
 ## `xrf-cli ltx format`
 
@@ -33,14 +33,14 @@ Format LTX and INI files
 xrf-cli ltx format [OPTIONS] <path>...
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Ltx files, or directories holding them                               |
-| `-c, --check`     |          |         | Run formatter in check mode                                          |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | LTX files, or directories with them                              |
+| `-c, --check`     |          |         | Check the formatting without writing files                       |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli ltx inspect`
 
@@ -50,33 +50,33 @@ Explain one resolved section: its fields, and where each value is written
 xrf-cli ltx inspect [OPTIONS] --section <section> <path>
 ```
 
-| Option                | Required | Default | Description                                                                                                                            |
-| --------------------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`              | yes      |         | Path to a directory with ltx files, or to a game installation root holding fsgame.ltx (fsgame_&lt;game&gt;.ltx in an Enhanced Edition) |
-| `--section <section>` | yes      |         | Name of the section to explain, without its brackets                                                                                   |
-| `-e, --entry <entry>` |          |         | Entry point to resolve, when more than one declares the section                                                                        |
-| `--dltx`              |          |         | Resolve configs with the Monolith/Anomaly DLTX patch dialect, applying mod_&lt;base&gt;_*.ltx files                                    |
-| `-s, --silent`        |          |         | Turn off logging                                                                                                                       |
-| `-v, --verbose`       |          |         | Turn on verbose logging                                                                                                                |
-| `--json`              |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                   |
-| `--report <PATH>`     |          |         | Write the run's JSON report to a file                                                                                                  |
+| Option                | Required | Default | Description                                                                                                                         |
+| --------------------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`              | yes      |         | Path to a directory with LTX files, or to a game installation root with fsgame.ltx (fsgame_&lt;game&gt;.ltx in an Enhanced Edition) |
+| `--section <section>` | yes      |         | Section to explain, without brackets                                                                                                |
+| `-e, --entry <entry>` |          |         | Entry point to resolve, when several declare the section                                                                            |
+| `--dltx`              |          |         | Resolve configs with DLTX, the extended engine's patch dialect, which applies mod_&lt;base&gt;_*.ltx files                          |
+| `-s, --silent`        |          |         | Turn off logging                                                                                                                    |
+| `-v, --verbose`       |          |         | Turn on verbose logging                                                                                                             |
+| `--json`              |          |         | Write the run's JSON report to stdout and human output to stderr                                                                    |
+| `--report <PATH>`     |          |         | Write the run's JSON report to a file                                                                                               |
 
 ## `xrf-cli ltx list`
 
-List the LTX configs a project holds, and the role each one plays
+List the LTX configs of a project and the role of each
 
 ```txt
 xrf-cli ltx list [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                                                                                            |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to a directory with ltx files, or to a game installation root holding fsgame.ltx (fsgame_&lt;game&gt;.ltx in an Enhanced Edition) |
-| `--dltx`          |          |         | Resolve configs with the Monolith/Anomaly DLTX patch dialect, applying mod_&lt;base&gt;_*.ltx files                                    |
-| `-s, --silent`    |          |         | Turn off logging                                                                                                                       |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                                                                                                |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                   |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                                                                                  |
+| Option            | Required | Default | Description                                                                                                                         |
+| ----------------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to a directory with LTX files, or to a game installation root with fsgame.ltx (fsgame_&lt;game&gt;.ltx in an Enhanced Edition) |
+| `--dltx`          |          |         | Resolve configs with DLTX, the extended engine's patch dialect, which applies mod_&lt;base&gt;_*.ltx files                          |
+| `-s, --silent`    |          |         | Turn off logging                                                                                                                    |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                                                                                             |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr                                                                    |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                                                                                               |
 
 ## `xrf-cli ltx verify`
 
@@ -86,13 +86,13 @@ Verify LTX and INI configs
 xrf-cli ltx verify [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                                                                                            |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to a directory with ltx files, or to a game installation root holding fsgame.ltx (fsgame_&lt;game&gt;.ltx in an Enhanced Edition) |
-| `--dltx`          |          |         | Resolve configs with the Monolith/Anomaly DLTX patch dialect, applying mod_&lt;base&gt;_*.ltx files                                    |
-| `-s, --silent`    |          |         | Turn off logging                                                                                                                       |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                                                                                                |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                   |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                                                                                  |
+| Option            | Required | Default | Description                                                                                                                         |
+| ----------------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to a directory with LTX files, or to a game installation root with fsgame.ltx (fsgame_&lt;game&gt;.ltx in an Enhanced Edition) |
+| `--dltx`          |          |         | Resolve configs with DLTX, the extended engine's patch dialect, which applies mod_&lt;base&gt;_*.ltx files                          |
+| `-s, --silent`    |          |         | Turn off logging                                                                                                                    |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                                                                                             |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr                                                                    |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                                                                                               |
 
 <!-- ANCHOR_END: commands -->

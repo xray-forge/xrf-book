@@ -6,20 +6,20 @@
 
 ## `xrf-cli docs generate`
 
-Generate the markdown reference of every CLI command
+Generate the Markdown reference of every CLI command
 
 ```txt
 xrf-cli docs generate [OPTIONS] --dest <dest>
 ```
 
-| Option              | Required | Default | Description                                                                                                                                                                                   |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `-d, --dest <dest>` | yes      |         | Directory the reference is generated into, whole                                                                                                                                              |
-| `-c, --check`       |          |         | Verify existing documentation is up to date instead of writing it                                                                                                                             |
-| `-f, --force`       |          |         | Write where the directory holds Markdown pages this command did not generate, replacing those of the same name and leaving the others; without it, one there is refused before any is written |
-| `-s, --silent`      |          |         | Turn off logging                                                                                                                                                                              |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                                                                                                                                       |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                                                                          |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                                                                                                                                         |
+| Option              | Required | Default | Description                                                                                                                                                                                               |
+| ------------------- | -------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-d, --dest <dest>` | yes      |         | Directory to generate the whole reference into                                                                                                                                                            |
+| `-c, --check`       |          |         | Check that the existing reference is up to date without writing it                                                                                                                                        |
+| `-f, --force`       |          |         | Write even if the directory holds Markdown pages this command did not generate, replacing those of the same name and leaving the others. Without it, such a page stops the run before anything is written |
+| `-s, --silent`      |          |         | Turn off logging                                                                                                                                                                                          |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                                                                                                                                                                   |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr                                                                                                                                          |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                                                                                                                                                     |
 
 <!-- ANCHOR_END: commands -->

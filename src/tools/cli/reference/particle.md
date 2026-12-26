@@ -6,39 +6,39 @@
 
 ## `xrf-cli particle find`
 
-Find the effects drawing with a texture or shader or running an action, and the groups playing an effect
+Find the effects that use a texture, shader or action, and the groups that play an effect
 
 ```txt
 xrf-cli particle find [OPTIONS] <--texture <texture>|--shader <shader>|--action <action>|--effect <effect>> <path>
 ```
 
-| Option                   | Required | Default | Description                                                                                                            |
-| ------------------------ | -------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `<path>`                 | yes      |         | Path to the particle library, particles.xr                                                                             |
-| `--texture <texture>...` |          |         | Texture to find the effects sampling, with or without its extension. Repeat to find several                            |
-| `--shader <shader>...`   |          |         | Shader to find the effects drawing with, such as particles\add. Repeat to find several                                 |
-| `--action <action>...`   |          |         | Action type to find the effects running, as the unpacked library names it, such as TargetColor. Repeat to find several |
-| `--effect <effect>...`   |          |         | Effect to find the groups playing or spawning it. Repeat to find several                                               |
-| `-s, --silent`           |          |         | Turn off logging                                                                                                       |
-| `-v, --verbose`          |          |         | Turn on verbose logging                                                                                                |
-| `--json`                 |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                   |
-| `--report <PATH>`        |          |         | Write the run's JSON report to a file                                                                                  |
+| Option                   | Required | Default | Description                                                                                    |
+| ------------------------ | -------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `<path>`                 | yes      |         | Path to the particle library, particles.xr                                                     |
+| `--texture <texture>...` |          |         | Texture the effects draw with, with or without its extension. Repeatable                       |
+| `--shader <shader>...`   |          |         | Shader the effects draw with, such as particles\add. Repeatable                                |
+| `--action <action>...`   |          |         | Action type the effects run, as the unpacked library names it, such as TargetColor. Repeatable |
+| `--effect <effect>...`   |          |         | Effect the groups play or spawn. Repeatable                                                    |
+| `-s, --silent`           |          |         | Turn off logging                                                                               |
+| `-v, --verbose`          |          |         | Turn on verbose logging                                                                        |
+| `--json`                 |          |         | Write the run's JSON report to stdout and human output to stderr                               |
+| `--report <PATH>`        |          |         | Write the run's JSON report to a file                                                          |
 
 ## `xrf-cli particle info`
 
-Print what a particle file holds
+Print the contents of a particle file
 
 ```txt
 xrf-cli particle info [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to the particle library, particles.xr                           |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to the particle library, particles.xr                       |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli particle inspect`
 
@@ -54,26 +54,26 @@ xrf-cli particle inspect [OPTIONS] --name <name> <path>
 | `--name <name>`   | yes      |         | Name of the effect or group, in any case and with either slash, such as explosions\campfire |
 | `-s, --silent`    |          |         | Turn off logging                                                                            |
 | `-v, --verbose`   |          |         | Turn on verbose logging                                                                     |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr                        |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr                            |
 | `--report <PATH>` |          |         | Write the run's JSON report to a file                                                       |
 
 ## `xrf-cli particle list`
 
-List the effects and groups a particle library holds, with what each draws and plays
+List the effects and groups of a particle library, with what each draws and plays
 
 ```txt
 xrf-cli particle list [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                                                                     |
-| ----------------- | -------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to the particle library, particles.xr                                                                      |
-| `--kind <kind>`   |          |         | List only effects or only groups. Possible values: `effect`, `group`.                                           |
-| `--name <name>`   |          |         | List only names containing this text, in any case and with either slash, such as campfire or explosions\effects |
-| `-s, --silent`    |          |         | Turn off logging                                                                                                |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                                                                         |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr                                            |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                                                           |
+| Option            | Required | Default | Description                                                                                                       |
+| ----------------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to the particle library, particles.xr                                                                        |
+| `--kind <kind>`   |          |         | List only effects or only groups. Possible values: `effect`, `group`.                                             |
+| `--name <name>`   |          |         | List only names that contain this text, in any case and with either slash, such as campfire or explosions\effects |
+| `-s, --silent`    |          |         | Turn off logging                                                                                                  |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                                                                           |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr                                                  |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                                                                             |
 
 ## `xrf-cli particle pack`
 
@@ -83,51 +83,51 @@ Pack an unpacked particles file directory into one particles.xr
 xrf-cli particle pack [OPTIONS] --dest <dest> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Unpacked particles file directory                                           |
-| `-d, --dest <dest>` | yes      |         | Packed particles.xr written                                                 |
-| `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Unpacked particles file directory                                |
+| `-d, --dest <dest>` | yes      |         | Path of the packed particles.xr to write                         |
+| `-f, --force`       |          |         | Replace an existing destination once the new one is ready        |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli particle repack`
 
-Read a particles.xr and write it packed again
+Read a packed particles.xr and write it packed again
 
 ```txt
 xrf-cli particle repack [OPTIONS] --dest <dest> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Packed particles.xr                                                         |
-| `-d, --dest <dest>` | yes      |         | Repacked particles.xr written                                               |
-| `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Packed particles.xr                                              |
+| `-d, --dest <dest>` | yes      |         | Path of the repacked particles.xr to write                       |
+| `-f, --force`       |          |         | Replace an existing destination once the new one is ready        |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli particle re-unpack`
 
-Read an unpacked particles file directory and write it unpacked again
+Read an unpacked particles file directory and write it as another unpacked directory
 
 ```txt
 xrf-cli particle re-unpack [OPTIONS] --dest <dest> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Unpacked particles file directory                                           |
-| `-d, --dest <dest>` | yes      |         | Directory the re-unpacked particles file is written to                      |
-| `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Unpacked particles file directory                                |
+| `-d, --dest <dest>` | yes      |         | Directory to write the re-unpacked particles file into           |
+| `-f, --force`       |          |         | Replace an existing destination once the new one is ready        |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli particle unpack`
 
@@ -137,31 +137,31 @@ Unpack a particles.xr into a directory of text files
 xrf-cli particle unpack [OPTIONS] --dest <dest> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Packed particles.xr                                                         |
-| `-d, --dest <dest>` | yes      |         | Directory the unpacked particles file is written to                         |
-| `-f, --force`       |          |         | Replace the destination when it is already there, once the new one is ready |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Packed particles.xr                                              |
+| `-d, --dest <dest>` | yes      |         | Directory to write the unpacked particles file into              |
+| `-f, --force`       |          |         | Replace an existing destination once the new one is ready        |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli particle verify`
 
-Verify that a particles.xr reads
+Verify that a particles.xr can be read
 
 ```txt
 xrf-cli particle verify [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Packed particles.xr, or its unpacked directory with --unpacked       |
-| `-u, --unpacked`  |          |         | Read the path as an unpacked particles file directory                |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | Packed particles.xr, or its unpacked directory with --unpacked   |
+| `-u, --unpacked`  |          |         | Read the path as an unpacked particles file directory            |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 <!-- ANCHOR_END: commands -->

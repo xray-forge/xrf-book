@@ -12,18 +12,18 @@ Copy a motion of an OMF file under a new name
 xrf-cli omf duplicate-motion [OPTIONS] --from <from> --to <to> <path>
 ```
 
-| Option              | Required | Default | Description                                                                 |
-| ------------------- | -------- | ------- | --------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Path to omf file                                                            |
-| `-d, --dest <dest>` |          |         | Path to resulting omf file, defaults to in place rewrite of the source file |
-| `--from <from>`     | yes      |         | Motion to copy, matched exactly                                             |
-| `--to <to>`         | yes      |         | Name to give the copy                                                       |
-| `--play-once`       |          |         | Clear looping on the copy so it plays once and ends                         |
-| `--dry-run`         |          |         | Validate the copy and report the result without writing any file            |
-| `-s, --silent`      |          |         | Turn off logging                                                            |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                     |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr        |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                       |
+| Option              | Required | Default | Description                                                      |
+| ------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`            | yes      |         | Path to the OMF file                                             |
+| `-d, --dest <dest>` |          |         | Path of the OMF file to write. The source file by default        |
+| `--from <from>`     | yes      |         | Motion to copy, matched exactly                                  |
+| `--to <to>`         | yes      |         | Name of the copy                                                 |
+| `--play-once`       |          |         | Turn off looping in the copy, so it plays once                   |
+| `--dry-run`         |          |         | Validate the copy and report the result without writing any file |
+| `-s, --silent`      |          |         | Turn off logging                                                 |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                          |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli omf filter-motions`
 
@@ -33,33 +33,33 @@ Keep only the selected motions of an OMF file
 xrf-cli omf filter-motions [OPTIONS] --dest <dest> <--keep <keep>|--keep-prefix <keep-prefix>> <path>
 ```
 
-| Option                           | Required | Default | Description                                                             |
-| -------------------------------- | -------- | ------- | ----------------------------------------------------------------------- |
-| `<path>`                         | yes      |         | Path to omf file                                                        |
-| `-d, --dest <dest>`              | yes      |         | Path to resulting omf file                                              |
-| `-k, --keep <keep>...`           |          |         | Exact motion name to keep. Repeat to keep several                       |
-| `--keep-prefix <keep-prefix>...` |          |         | Keep motions whose name starts with this prefix. Repeat to keep several |
-| `--dry-run`                      |          |         | Validate the change and report the result without writing any file      |
-| `-s, --silent`                   |          |         | Turn off logging                                                        |
-| `-v, --verbose`                  |          |         | Turn on verbose logging                                                 |
-| `--json`                         |          |         | Write the run's JSON report to stdout, moving human output to stderr    |
-| `--report <PATH>`                |          |         | Write the run's JSON report to a file                                   |
+| Option                           | Required | Default | Description                                                        |
+| -------------------------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `<path>`                         | yes      |         | Path to the OMF file                                               |
+| `-d, --dest <dest>`              | yes      |         | Path of the OMF file to write                                      |
+| `-k, --keep <keep>...`           |          |         | Motion to keep, matched exactly. Repeatable                        |
+| `--keep-prefix <keep-prefix>...` |          |         | Prefix of the names of motions to keep. Repeatable                 |
+| `--dry-run`                      |          |         | Validate the change and report the result without writing any file |
+| `-s, --silent`                   |          |         | Turn off logging                                                   |
+| `-v, --verbose`                  |          |         | Turn on verbose logging                                            |
+| `--json`                         |          |         | Write the run's JSON report to stdout and human output to stderr   |
+| `--report <PATH>`                |          |         | Write the run's JSON report to a file                              |
 
 ## `xrf-cli omf info`
 
-Print what an OMF file holds
+Print the contents of an OMF file
 
 ```txt
 xrf-cli omf info [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to the OMF file                                                 |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to the OMF file                                             |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli omf rename-motions`
 
@@ -69,34 +69,34 @@ Rename the motions of an OMF file
 xrf-cli omf rename-motions [OPTIONS] --dest <dest> --map <map> <path>
 ```
 
-| Option              | Required | Default | Description                                                          |
-| ------------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Path to omf file                                                     |
-| `-d, --dest <dest>` | yes      |         | Path to resulting omf file                                           |
-| `-m, --map <map>`   | yes      |         | Path to JSON object mapping existing motion names to new ones        |
-| `--strict`          |          |         | Require every motion in the file to be covered by the map            |
-| `--dry-run`         |          |         | Validate the change and report the result without writing any file   |
-| `-s, --silent`      |          |         | Turn off logging                                                     |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                              |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                |
+| Option              | Required | Default | Description                                                        |
+| ------------------- | -------- | ------- | ------------------------------------------------------------------ |
+| `<path>`            | yes      |         | Path to the OMF file                                               |
+| `-d, --dest <dest>` | yes      |         | Path of the OMF file to write                                      |
+| `-m, --map <map>`   | yes      |         | Path to a JSON object that maps motion names to new ones           |
+| `--strict`          |          |         | Fail unless the map covers every motion of the file                |
+| `--dry-run`         |          |         | Validate the change and report the result without writing any file |
+| `-s, --silent`      |          |         | Turn off logging                                                   |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                            |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr   |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                              |
 
 ## `xrf-cli omf repack`
 
-Repack an OMF file, or verify that OMF files repack into the bytes they were read from
+Repack an OMF file, or verify that OMF files repack into the same bytes
 
 ```txt
 xrf-cli omf repack [OPTIONS] <path>
 ```
 
-| Option              | Required | Default | Description                                                             |
-| ------------------- | -------- | ------- | ----------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Omf file to repack, or with --verify an omf file or a directory of them |
-| `-d, --dest <dest>` |          |         | Repacked omf file written                                               |
-| `--verify`          |          |         | Verify that repacked bytes match the source instead of writing them     |
-| `-s, --silent`      |          |         | Turn off logging                                                        |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                 |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr    |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                   |
+| Option              | Required | Default | Description                                                                            |
+| ------------------- | -------- | ------- | -------------------------------------------------------------------------------------- |
+| `<path>`            | yes      |         | Path to the OMF file to repack, or with --verify to an OMF file or a directory of them |
+| `-d, --dest <dest>` |          |         | Path of the repacked OMF file to write                                                 |
+| `--verify`          |          |         | Compare the repacked bytes with the source instead of writing them                     |
+| `-s, --silent`      |          |         | Turn off logging                                                                       |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                                                |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr                       |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                                  |
 
 <!-- ANCHOR_END: commands -->

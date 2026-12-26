@@ -6,44 +6,44 @@
 
 ## `xrf-cli archive extract`
 
-Extract one archive file or directory without unpacking the complete set
+Extract one file or directory from an archive without unpacking the whole set
 
 ```txt
 xrf-cli archive extract [OPTIONS] --dest <dest> <path>
 ```
 
-| Option                    | Required | Default | Description                                                                                                                                              |
-| ------------------------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`                  | yes      |         | Path to an archive volume or a directory containing volumes                                                                                              |
-| `--file <file>`           |          |         | Exact logical path of one archive file; --dest is the output file                                                                                        |
-| `--directory <directory>` |          |         | Logical directory to extract; --dest receives that directory's contents                                                                                  |
-| `-d, --dest <dest>`       | yes      |         | Output file for --file, or output directory for --directory                                                                                              |
-| `-f, --force`             |          |         | Overwrite the output file, or files already in the output directory, names compared without case; without it, one there is refused before any is written |
-| `-j, --jobs <JOBS>`       |          | `auto`  | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                                                                         |
-| `--refuse-links`          |          |         | Refuse to write through links or junctions already below the destination, instead of following them                                                      |
-| `-s, --silent`            |          |         | Turn off logging                                                                                                                                         |
-| `-v, --verbose`           |          |         | Turn on verbose logging                                                                                                                                  |
-| `--json`                  |          |         | Write the run's JSON report to stdout, moving human output to stderr                                                                                     |
-| `--report <PATH>`         |          |         | Write the run's JSON report to a file                                                                                                                    |
+| Option                    | Required | Default | Description                                                                                                                                                    |
+| ------------------------- | -------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<path>`                  | yes      |         | Path to an archive volume or a directory containing volumes                                                                                                    |
+| `--file <file>`           |          |         | Exact logical path of the file to extract. --dest is then the output file                                                                                      |
+| `--directory <directory>` |          |         | Logical directory to extract. --dest then receives its contents                                                                                                |
+| `-d, --dest <dest>`       | yes      |         | Output file for --file, or output directory for --directory                                                                                                    |
+| `-f, --force`             |          |         | Overwrite files that already exist in the destination, matching their names in any case. Without it, an existing file stops the run before anything is written |
+| `-j, --jobs <JOBS>`       |          | `auto`  | Number of parallel workers: 'auto', a count, or a share of the machine such as '50%'                                                                           |
+| `--refuse-links`          |          |         | Refuse to write through links or junctions that exist below the destination, instead of following them                                                         |
+| `-s, --silent`            |          |         | Turn off logging                                                                                                                                               |
+| `-v, --verbose`           |          |         | Turn on verbose logging                                                                                                                                        |
+| `--json`                  |          |         | Write the run's JSON report to stdout and human output to stderr                                                                                               |
+| `--report <PATH>`         |          |         | Write the run's JSON report to a file                                                                                                                          |
 
 ## `xrf-cli archive find`
 
-Find archive entries whose logical path contains text
+Find archive entries whose logical path contains a text
 
 ```txt
 xrf-cli archive find [OPTIONS] --query <query> <path>
 ```
 
-| Option                | Required | Default | Description                                                          |
-| --------------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`              | yes      |         | Path to an archive volume or a directory containing volumes          |
-| `-q, --query <query>` | yes      |         | Case-insensitive text to find in an entry's logical path             |
-| `--files`             |          |         | Search files only, excluding directory records                       |
-| `--directories`       |          |         | Search directory records only, excluding files                       |
-| `-s, --silent`        |          |         | Turn off logging                                                     |
-| `-v, --verbose`       |          |         | Turn on verbose logging                                              |
-| `--json`              |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>`     |          |         | Write the run's JSON report to a file                                |
+| Option                | Required | Default | Description                                                      |
+| --------------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`              | yes      |         | Path to an archive volume or a directory containing volumes      |
+| `-q, --query <query>` | yes      |         | Text to find in the logical path, in any case                    |
+| `--files`             |          |         | Search files only, without directory records                     |
+| `--directories`       |          |         | Search directory records only, without files                     |
+| `-s, --silent`        |          |         | Turn off logging                                                 |
+| `-v, --verbose`       |          |         | Turn on verbose logging                                          |
+| `--json`              |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>`     |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli archive info`
 
@@ -53,31 +53,31 @@ Describe an X-Ray archive volume or volume set
 xrf-cli archive info [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to an archive volume or a directory containing volumes          |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to an archive volume or a directory containing volumes      |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli archive list`
 
-List the merged entries in an X-Ray archive volume or volume set
+List the merged entries of an X-Ray archive volume or volume set
 
 ```txt
 xrf-cli archive list [OPTIONS] <path>
 ```
 
-| Option            | Required | Default | Description                                                          |
-| ----------------- | -------- | ------- | -------------------------------------------------------------------- |
-| `<path>`          | yes      |         | Path to an archive volume or a directory containing volumes          |
-| `--files`         |          |         | List files only, excluding directory records                         |
-| `--directories`   |          |         | List directory records only, excluding files                         |
-| `-s, --silent`    |          |         | Turn off logging                                                     |
-| `-v, --verbose`   |          |         | Turn on verbose logging                                              |
-| `--json`          |          |         | Write the run's JSON report to stdout, moving human output to stderr |
-| `--report <PATH>` |          |         | Write the run's JSON report to a file                                |
+| Option            | Required | Default | Description                                                      |
+| ----------------- | -------- | ------- | ---------------------------------------------------------------- |
+| `<path>`          | yes      |         | Path to an archive volume or a directory containing volumes      |
+| `--files`         |          |         | List files only, without directory records                       |
+| `--directories`   |          |         | List directory records only, without files                       |
+| `-s, --silent`    |          |         | Turn off logging                                                 |
+| `-v, --verbose`   |          |         | Turn on verbose logging                                          |
+| `--json`          |          |         | Write the run's JSON report to stdout and human output to stderr |
+| `--report <PATH>` |          |         | Write the run's JSON report to a file                            |
 
 ## `xrf-cli archive pack`
 
@@ -87,62 +87,62 @@ Pack a directory into *.db, *.xdb or *.xrfdb archive volumes
 xrf-cli archive pack [OPTIONS] <path>
 ```
 
-| Option                                                       | Required | Default    | Description                                                                                                      |
-| ------------------------------------------------------------ | -------- | ---------- | ---------------------------------------------------------------------------------------------------------------- |
-| `<path>`                                                     | yes      |            | Directory to pack, normally a gamedata root                                                                      |
-| `--config <config>`                                          |          |            | Path to a packing configuration describing what to include, as *.ltx or *.json                                   |
-| `--include-file <include-file>...`                           |          |            | File to pack, named relative to the source, repeatable                                                           |
-| `--include-directory <include-directory>...`                 |          |            | Directory to pack with everything below it, relative to the source, repeatable                                   |
-| `--include-directory-shallow <include-directory-shallow>...` |          |            | Directory whose own files are packed while its subdirectories only get listed, repeatable                        |
-| `--exclude-directory <exclude-directory>...`                 |          |            | Directory to leave out along with everything below it, repeatable                                                |
-| `--exclude-directory-shallow <exclude-directory-shallow>...` |          |            | Directory to leave out while its contents still pack, repeatable                                                 |
-| `--exclude-extension <exclude-extension>...`                 |          |            | Extension pattern that keeps a file out, such as *.txt, repeatable                                               |
-| `--no-skip-list`                                             |          |            | Keep editor and source leftovers the engine build normally drops                                                 |
-| `-d, --dest <dest>`                                          |          | `packed`   | Directory the volumes are written to                                                                             |
-| `-n, --name <name>`                                          |          | `gamedata` | Base name of the volumes: &lt;name&gt;.db for one, &lt;name&gt;.db0, &lt;name&gt;.db1 and so on for several      |
-| `--header <header>...`                                       |          |            | Header entry written into the archive as &lt;key&gt;=&lt;value&gt;, repeatable, merged over the default header   |
-| `--store`                                                    |          |            | Store every file as it is, compressing none                                                                      |
-| `--max-size <max-size>`                                      |          |            | Maximum volume size in megabytes, from 1 to 1900; --xrfdb volumes have no maximum unless given one here          |
-| `--oversized-volumes`                                        |          |            | Let --max-size exceed 1900 MB, which only an engine fork that raised XRP_MAX_SIZE can mount                      |
-| `--xdb`                                                      |          |            | Write volumes with the xdb extension                                                                             |
-| `--xrfdb`                                                    |          |            | Write *.xrfdb volumes, compressed throughout, which the native game and these tools read and the engine does not |
-| `-f, --force`                                                |          |            | Replace volumes of the same set the destination already holds                                                    |
-| `-s, --silent`                                               |          |            | Turn off logging                                                                                                 |
-| `-v, --verbose`                                              |          |            | Turn on verbose logging                                                                                          |
-| `--json`                                                     |          |            | Write the run's JSON report to stdout, moving human output to stderr                                             |
-| `--report <PATH>`                                            |          |            | Write the run's JSON report to a file                                                                            |
+| Option                                                       | Required | Default    | Description                                                                                                         |
+| ------------------------------------------------------------ | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------- |
+| `<path>`                                                     | yes      |            | Directory to pack, normally a gamedata root                                                                         |
+| `--config <config>`                                          |          |            | Path to the packing configuration (*.ltx or *.json), which describes what to include                                |
+| `--include-file <include-file>...`                           |          |            | File to pack, relative to the source. Repeatable                                                                    |
+| `--include-directory <include-directory>...`                 |          |            | Directory to pack with everything below it, relative to the source. Repeatable                                      |
+| `--include-directory-shallow <include-directory-shallow>...` |          |            | Directory whose own files are packed and whose subdirectories are only listed. Repeatable                           |
+| `--exclude-directory <exclude-directory>...`                 |          |            | Directory to leave out with everything below it. Repeatable                                                         |
+| `--exclude-directory-shallow <exclude-directory-shallow>...` |          |            | Directory to leave out while its contents are still packed. Repeatable                                              |
+| `--exclude-extension <exclude-extension>...`                 |          |            | Extension pattern of files to leave out, such as *.txt. Repeatable                                                  |
+| `--no-skip-list`                                             |          |            | Keep the editor and source leftovers that the engine build normally drops                                           |
+| `-d, --dest <dest>`                                          |          | `packed`   | Directory the volumes are written to                                                                                |
+| `-n, --name <name>`                                          |          | `gamedata` | Base name of the volumes. One volume is &lt;name&gt;.db, several are &lt;name&gt;.db0, &lt;name&gt;.db1 and so on   |
+| `--header <header>...`                                       |          |            | Header entry to write into the archive as &lt;key&gt;=&lt;value&gt;, merged over the default header. Repeatable     |
+| `--store`                                                    |          |            | Store every file uncompressed                                                                                       |
+| `--max-size <max-size>`                                      |          |            | Maximum volume size in megabytes, from 1 to 1900. Volumes written with --xrfdb have no maximum by default           |
+| `--oversized-volumes`                                        |          |            | Allow --max-size above 1900 MB. Only an engine fork with a raised XRP_MAX_SIZE can mount such volumes               |
+| `--xdb`                                                      |          |            | Write volumes with the xdb extension                                                                                |
+| `--xrfdb`                                                    |          |            | Write *.xrfdb volumes, which are always compressed. The native game and these tools read them, X-Ray engines do not |
+| `-f, --force`                                                |          |            | Replace volumes of the same set that already exist in the destination                                               |
+| `-s, --silent`                                               |          |            | Turn off logging                                                                                                    |
+| `-v, --verbose`                                              |          |            | Turn on verbose logging                                                                                             |
+| `--json`                                                     |          |            | Write the run's JSON report to stdout and human output to stderr                                                    |
+| `--report <PATH>`                                            |          |            | Write the run's JSON report to a file                                                                               |
 
 ## `xrf-cli archive pack-patch`
 
-Pack what a gamedata tree changes about an installation into overriding archive volumes: *.db, *.xdb or *.xrfdb
+Pack the changes a gamedata tree makes to an installation into overriding archive volumes: *.db, *.xdb or *.xrfdb
 
 ```txt
 xrf-cli archive pack-patch [OPTIONS] <path>
 ```
 
-| Option                                       | Required | Default  | Description                                                                                                      |
-| -------------------------------------------- | -------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| `<path>`                                     | yes      |          | What to patch: an installation, a directory of volumes, or a gamedata tree                                       |
-| `--target <target>`                          |          |          | Tree the patch delivers; omit to use the loose gamedata of the input itself                                      |
-| `--dry-run`                                  |          |          | Report the difference and write no volumes                                                                       |
-| `--config <config>`                          |          |          | Path to a patching configuration describing the comparison scope and header, as *.ltx or *.json                  |
-| `--include <include>...`                     |          |          | Logical prefix the comparison is restricted to, such as configs, repeatable                                      |
-| `--ignore <ignore>...`                       |          |          | Logical prefix dropped from the comparison, repeatable                                                           |
-| `--exclude-extension <exclude-extension>...` |          |          | Extension pattern that keeps a file out of the comparison, such as *.txt, repeatable                             |
-| `--verify-payload`                           |          |          | Confirm every checksum match by comparing the payloads themselves                                                |
-| `-d, --dest <dest>`                          |          | `packed` | Directory the volumes are written to                                                                             |
-| `-n, --name <name>`                          |          | `patch`  | Base name of the volumes: &lt;name&gt;.db for one, &lt;name&gt;.db0, &lt;name&gt;.db1 and so on for several      |
-| `--header <header>...`                       |          |          | Header entry written into the archive as &lt;key&gt;=&lt;value&gt;, repeatable, merged over the default header   |
-| `--store`                                    |          |          | Store every file as it is, compressing none                                                                      |
-| `--max-size <max-size>`                      |          |          | Maximum volume size in megabytes, from 1 to 1900; --xrfdb volumes have no maximum unless given one here          |
-| `--oversized-volumes`                        |          |          | Let --max-size exceed 1900 MB, which only an engine fork that raised XRP_MAX_SIZE can mount                      |
-| `--xdb`                                      |          |          | Write volumes with the xdb extension                                                                             |
-| `--xrfdb`                                    |          |          | Write *.xrfdb volumes, compressed throughout, which the native game and these tools read and the engine does not |
-| `-f, --force`                                |          |          | Replace volumes of the same set the destination already holds                                                    |
-| `-s, --silent`                               |          |          | Turn off logging                                                                                                 |
-| `-v, --verbose`                              |          |          | Turn on verbose logging                                                                                          |
-| `--json`                                     |          |          | Write the run's JSON report to stdout, moving human output to stderr                                             |
-| `--report <PATH>`                            |          |          | Write the run's JSON report to a file                                                                            |
+| Option                                       | Required | Default  | Description                                                                                                         |
+| -------------------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
+| `<path>`                                     | yes      |          | Installation, directory of volumes or gamedata tree to patch                                                        |
+| `--target <target>`                          |          |          | Gamedata tree with the changes. The input's own loose gamedata by default                                           |
+| `--dry-run`                                  |          |          | Report the difference without writing volumes                                                                       |
+| `--config <config>`                          |          |          | Path to the patching configuration (*.ltx or *.json), which describes the comparison scope and the header           |
+| `--include <include>...`                     |          |          | Logical prefix to limit the comparison to, such as configs. Repeatable                                              |
+| `--ignore <ignore>...`                       |          |          | Logical prefix to leave out of the comparison. Repeatable                                                           |
+| `--exclude-extension <exclude-extension>...` |          |          | Extension pattern of files to leave out of the comparison, such as *.txt. Repeatable                                |
+| `--verify-payload`                           |          |          | Confirm every checksum match by comparing the contents                                                              |
+| `-d, --dest <dest>`                          |          | `packed` | Directory the volumes are written to                                                                                |
+| `-n, --name <name>`                          |          | `patch`  | Base name of the volumes. One volume is &lt;name&gt;.db, several are &lt;name&gt;.db0, &lt;name&gt;.db1 and so on   |
+| `--header <header>...`                       |          |          | Header entry to write into the archive as &lt;key&gt;=&lt;value&gt;, merged over the default header. Repeatable     |
+| `--store`                                    |          |          | Store every file uncompressed                                                                                       |
+| `--max-size <max-size>`                      |          |          | Maximum volume size in megabytes, from 1 to 1900. Volumes written with --xrfdb have no maximum by default           |
+| `--oversized-volumes`                        |          |          | Allow --max-size above 1900 MB. Only an engine fork with a raised XRP_MAX_SIZE can mount such volumes               |
+| `--xdb`                                      |          |          | Write volumes with the xdb extension                                                                                |
+| `--xrfdb`                                    |          |          | Write *.xrfdb volumes, which are always compressed. The native game and these tools read them, X-Ray engines do not |
+| `-f, --force`                                |          |          | Replace volumes of the same set that already exist in the destination                                               |
+| `-s, --silent`                               |          |          | Turn off logging                                                                                                    |
+| `-v, --verbose`                              |          |          | Turn on verbose logging                                                                                             |
+| `--json`                                     |          |          | Write the run's JSON report to stdout and human output to stderr                                                    |
+| `--report <PATH>`                            |          |          | Write the run's JSON report to a file                                                                               |
 
 ## `xrf-cli archive unpack`
 
@@ -152,34 +152,34 @@ Unpack an archive into separate files
 xrf-cli archive unpack [OPTIONS] <path>
 ```
 
-| Option              | Required | Default    | Description                                                                                                                   |
-| ------------------- | -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `<path>`            | yes      |            | Path to an archive volume or a directory containing volumes                                                                   |
-| `-d, --dest <dest>` |          | `unpacked` | Directory to unpack into                                                                                                      |
-| `--dry-run`         |          |            | Report what would be unpacked without writing anything                                                                        |
-| `-f, --force`       |          |            | Overwrite files already in the directory, names compared without case; without it, one there is refused before any is written |
-| `-j, --jobs <JOBS>` |          | `auto`     | How much of the machine to use: 'auto', a worker count, or a share such as '50%'                                              |
-| `--refuse-links`    |          |            | Refuse to write through links or junctions already below the destination, instead of following them                           |
-| `-s, --silent`      |          |            | Turn off logging                                                                                                              |
-| `-v, --verbose`     |          |            | Turn on verbose logging                                                                                                       |
-| `--json`            |          |            | Write the run's JSON report to stdout, moving human output to stderr                                                          |
-| `--report <PATH>`   |          |            | Write the run's JSON report to a file                                                                                         |
+| Option              | Required | Default    | Description                                                                                                                                                  |
+| ------------------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `<path>`            | yes      |            | Path to an archive volume or a directory containing volumes                                                                                                  |
+| `-d, --dest <dest>` |          | `unpacked` | Directory to unpack into                                                                                                                                     |
+| `--dry-run`         |          |            | List what would be unpacked without writing anything                                                                                                         |
+| `-f, --force`       |          |            | Overwrite files that already exist in the directory, matching their names in any case. Without it, an existing file stops the run before anything is written |
+| `-j, --jobs <JOBS>` |          | `auto`     | Number of parallel workers: 'auto', a count, or a share of the machine such as '50%'                                                                         |
+| `--refuse-links`    |          |            | Refuse to write through links or junctions that exist below the destination, instead of following them                                                       |
+| `-s, --silent`      |          |            | Turn off logging                                                                                                                                             |
+| `-v, --verbose`     |          |            | Turn on verbose logging                                                                                                                                      |
+| `--json`            |          |            | Write the run's JSON report to stdout and human output to stderr                                                                                             |
+| `--report <PATH>`   |          |            | Write the run's JSON report to a file                                                                                                                        |
 
 ## `xrf-cli archive verify`
 
-Read every archive payload and check that it decompresses to the contents its CRC was taken of
+Read every file of an archive and check that it decompresses to the contents its CRC describes
 
 ```txt
 xrf-cli archive verify [OPTIONS] <path>
 ```
 
-| Option              | Required | Default | Description                                                                      |
-| ------------------- | -------- | ------- | -------------------------------------------------------------------------------- |
-| `<path>`            | yes      |         | Path to an archive volume or a directory containing volumes                      |
-| `-j, --jobs <JOBS>` |          | `auto`  | How much of the machine to use: 'auto', a worker count, or a share such as '50%' |
-| `-s, --silent`      |          |         | Turn off logging                                                                 |
-| `-v, --verbose`     |          |         | Turn on verbose logging                                                          |
-| `--json`            |          |         | Write the run's JSON report to stdout, moving human output to stderr             |
-| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                            |
+| Option              | Required | Default | Description                                                                          |
+| ------------------- | -------- | ------- | ------------------------------------------------------------------------------------ |
+| `<path>`            | yes      |         | Path to an archive volume or a directory containing volumes                          |
+| `-j, --jobs <JOBS>` |          | `auto`  | Number of parallel workers: 'auto', a count, or a share of the machine such as '50%' |
+| `-s, --silent`      |          |         | Turn off logging                                                                     |
+| `-v, --verbose`     |          |         | Turn on verbose logging                                                              |
+| `--json`            |          |         | Write the run's JSON report to stdout and human output to stderr                     |
+| `--report <PATH>`   |          |         | Write the run's JSON report to a file                                                |
 
 <!-- ANCHOR_END: commands -->

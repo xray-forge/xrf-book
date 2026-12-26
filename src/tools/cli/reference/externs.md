@@ -12,16 +12,16 @@ Export TypeScript extern declarations as JSON, XML, or HTML
 xrf-cli externs export [OPTIONS] --dest <dest> <path>
 ```
 
-| Option                          | Required | Default | Description                                                                                                   |
-| ------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------- |
-| `<path>`                        | yes      |         | Root directory containing TypeScript declaration sources                                                      |
-| `-d, --dest <dest>`             | yes      |         | Artifact to create or replace, or with --check to verify                                                      |
-| `-c, --check`                   |          |         | Verify the artifact against the declarations without writing                                                  |
-| `--format <format>`             |          |         | Artifact format, inferred from the artifact's extension when omitted. Possible values: `json`, `xml`, `html`. |
-| `--line-endings <line-endings>` |          |         | Override generated line endings. Possible values: `lf`, `crlf`.                                               |
-| `-s, --silent`                  |          |         | Turn off logging                                                                                              |
-| `-v, --verbose`                 |          |         | Turn on verbose logging                                                                                       |
-| `--json`                        |          |         | Write the run's JSON report to stdout, moving human output to stderr                                          |
-| `--report <PATH>`               |          |         | Write the run's JSON report to a file                                                                         |
+| Option                          | Required | Default | Description                                                                                      |
+| ------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `<path>`                        | yes      |         | Root directory of the TypeScript declaration sources                                             |
+| `-d, --dest <dest>`             | yes      |         | File to create or replace, or to verify with --check                                             |
+| `-c, --check`                   |          |         | Verify the file against the declarations without writing it                                      |
+| `--format <format>`             |          |         | Format of the file. Taken from its extension by default. Possible values: `json`, `xml`, `html`. |
+| `--line-endings <line-endings>` |          |         | Line endings to write instead of the default. Possible values: `lf`, `crlf`.                     |
+| `-s, --silent`                  |          |         | Turn off logging                                                                                 |
+| `-v, --verbose`                 |          |         | Turn on verbose logging                                                                          |
+| `--json`                        |          |         | Write the run's JSON report to stdout and human output to stderr                                 |
+| `--report <PATH>`               |          |         | Write the run's JSON report to a file                                                            |
 
 <!-- ANCHOR_END: commands -->
