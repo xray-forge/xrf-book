@@ -192,7 +192,8 @@ directory is refused to prevent labeling its strings with the wrong language.
 ### Before writing anything
 
 Add `--dry-run` to inspect the proposed import without writing. Use `--file` to select one table. Unreadable tables are
-reported as warnings and the import goes on; `--strict` makes those findings fail the run.
+reported as warnings and the import goes on. An output file that is not valid JSON is left unchanged, its table skipped
+with the same warning; `--strict` makes those findings fail the run.
 
 ## Notes
 
