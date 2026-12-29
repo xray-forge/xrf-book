@@ -40,4 +40,5 @@ After that point, most game behavior goes through XRF managers, schemes, binders
 - Use [Console commands](./console_commands.md) for commands available after the console is initialized.
 - Use [Execution flow](./game_engine_flow.md) to understand the order from executable startup to active gameplay.
 - Use [Lifecycle](./game_engine_lifecycle.md) when editing binders, managers, save/load code, or online/offline logic.
+- Use [Game SDK](./game_sdk.md) to choose between SDK tools and XRF sources for an asset.
 - Use [Luabind](./luabind.md) when a TypeScript class needs to be visible to the Lua engine runtime.

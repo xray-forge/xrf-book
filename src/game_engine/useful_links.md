@@ -12,6 +12,7 @@ This page collects external tools and references commonly useful for X-Ray and S
 
 ## Asset Tools
 
+- [XRF Tools](https://xray-forge.github.io/xrf-tools/): command-line tools and a desktop editor for X-Ray game files.
 - [AXRToolset](https://github.com/revolucas/AXRToolset): utilities for unpacking and working with gamedata.
 - [NVIDIA Texture Tools Exporter](https://developer.nvidia.com/nvidia-texture-tools-exporter): DDS texture import/export
   tooling.
@@ -23,4 +24,3 @@ This page collects external tools and references commonly useful for X-Ray and S
 - [Windows Terminal](https://apps.microsoft.com/store/detail/windows-terminal/9N0DX20HK701): terminal for running build,
   CLI, and validation commands on Windows.
 - [TypeScriptToLua](https://typescripttolua.github.io/): TypeScript-to-Lua compiler used by the XRF script build.
-- [Tauri](https://tauri.app/): framework used by XRF Editor.

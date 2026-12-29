@@ -56,7 +56,8 @@ unrelated diff noise in the same file.
 Ordering is natural rather than alphabetical by byte, so `st_thanks2` sorts before `st_thanks10` and `ammo-5.45x39-ap`
 before `ammo-11.43x23-fmj`.
 
-A source added or edited by hand is normalized with [`xrf-cli translation format`](../tools/cli/translation.md#format):
+A source added or edited by hand is normalized with
+[`xrf-cli translation format`](https://xray-forge.github.io/xrf-tools/cli/guides/translations#keep-the-files-tidy):
 
 ```powershell
 xrf-cli translation format src/engine/translations
@@ -73,7 +74,9 @@ Line endings are not part of the canonical shape. Each file keeps the convention
 ## Importing existing string tables
 
 JSON is the only source format. Raw X-Ray XML — a downloaded mod, a gamedata tree, or an installed game — becomes a
-source through [`xrf-cli translation parse`](../tools/cli/translation.md#parse), one language per run:
+source through
+[`xrf-cli translation parse`](https://xray-forge.github.io/xrf-tools/cli/guides/translations#import-the-texts), one
+language per run:
 
 ```powershell
 xrf-cli translation parse <mod or installation> --language eng --dest src/engine/translations
@@ -113,7 +116,8 @@ Without `--strict` the command reports gaps and fails only on what the game woul
 language's code page cannot hold, a line too long to load, or an id defined twice. `--strict` turns gaps into a non-zero
 exit too.
 
-Filling a new file with the full set of locale keys is an [`xrf-cli`](../tools/cli/translation.md) task:
+Filling a new file with the full set of locale keys is an
+[`xrf-cli`](https://xray-forge.github.io/xrf-tools/cli/guides/translations#add-a-language) task:
 
 ```powershell
 xrf-cli translation initialize src/engine/translations

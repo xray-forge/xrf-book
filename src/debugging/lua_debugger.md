@@ -42,6 +42,6 @@ Treat this as research material, not a documented XRF-supported debugging workfl
 
 ## Related Pages
 
-- [Debugging engine](../debugging/engine.md)
-- [Logs](../debugging/logs.md)
+- [Debugging engine](./engine.md)
+- [Logs](./logs.md)
 - [Building scripts](../xrf/building/building_scripts.md)

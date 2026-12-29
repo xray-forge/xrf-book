@@ -14,6 +14,7 @@ runtime logs, and the debug panel before a native engine debugger is needed.
 | Weather does not switch as expected               | [Weather](./weather.md)                             |
 | Lua code is slow or uses too much memory          | [Performance statistics](./stats.md)                |
 | A Lua API or engine callback behaves unexpectedly | [Engine debugging](./engine.md)                     |
+| Generated Lua must be stepped through             | [Lua debugger](./lua_debugger.md)                   |
 
 The [XRF debug panel](./using_xrf_debug_panel.md) can inspect objects, managers, tasks, treasures, memory, profiling,
 and merged runtime data without leaving the game.

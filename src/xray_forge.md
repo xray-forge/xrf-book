@@ -9,7 +9,8 @@ provides a TypeScript scripting layer and the tooling around it for building, te
 - Build-time tools for scripts, configs, UI forms, translations, and resources.
 - A TypeScript SDK for the OpenXRay engine API.
 - The XRF CLI for building projects and working with a local game installation.
-- XRF Tools: a command-line toolset and a desktop development application.
+- [XRF Tools](https://xray-forge.github.io/xrf-tools/): command-line tools and a desktop editor for game files, with
+  documentation of their own.
 - This book and the SDK API reference.
 
 ## Start here
@@ -18,8 +19,9 @@ provides a TypeScript scripting layer and the tooling around it for building, te
   [Building](./xrf/building/building.md).
 - Writing or changing scripts? Start with the [Game scripting](./script_engine/script_engine.md) and
   [Schemes](./script_engine/schemes/schemes.md).
-- Looking for a command? See the [XRF CLI](./xrf/cli/cli.md) or [XRF Tools CLI](./tools/cli/cli.md).
-- Working with game-data files? See [XRF Tools](./tools/tools.md).
+- Looking for a command? See the [XRF CLI](./xrf/cli/cli.md) or
+  [XRF Tools CLI](https://xray-forge.github.io/xrf-tools/cli/).
+- Working with game-data files? See [XRF Tools](https://xray-forge.github.io/xrf-tools/).
 - Investigating runtime behavior? Read [X-Ray engine](./game_engine/game_engine.md) and
   [Debugging](./debugging/debugging.md).
 

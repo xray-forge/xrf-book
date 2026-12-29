@@ -25,4 +25,5 @@ npm run cli -- verify externs
 
 The check compares the tracked JSON with current declarations and does not write files.
 
-For optional HTML or XML references, use [Extern exports](../tools/cli/externs.md).
+For optional HTML or XML references, use
+[`xrf-cli externs export`](https://xray-forge.github.io/xrf-tools/cli/guides/script-exports).

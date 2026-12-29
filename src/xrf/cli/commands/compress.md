@@ -1,7 +1,8 @@
 # Compress
 
-`compress` packs built `target/gamedata` content into database archives with `xrf-cli pack-archive`. Use it after
-`build` when you need DB archives for a game package.
+`compress` packs built `target/gamedata` content into database archives with
+[`xrf-cli archive pack`](https://xray-forge.github.io/xrf-tools/cli/archive/pack). Use it after `build` when you need DB
+archives for a game package.
 
 ```powershell
 npm run cli -- compress
