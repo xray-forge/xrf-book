@@ -8,9 +8,6 @@ title = "Xray forge book"
 git-repository-url = "https://github.com/xray-forge/xrf-book"
 site-url = "/xrf-book/"
 
-[output.html.redirect]
-"/script_engine/configs_scheme.html" = "configs_schema.html"
-
 [output.html.fold]
 enable = true
 level = 1
