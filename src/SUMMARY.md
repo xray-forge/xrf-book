@@ -43,7 +43,7 @@
 - [Game scripting](script_engine/script_engine.md)
   - [Assets](script_engine/assets.md)
   - [Configs](script_engine/configs.md)
-    - [Scheme](script_engine/configs_scheme.md)
+    - [Schemas](script_engine/configs_schema.md)
     - [Condlists](script_engine/configs_condlists.md)
     - [Dialogs](script_engine/configs_dialogs.md)
     - [Scripts](script_engine/configs_scripts.md)

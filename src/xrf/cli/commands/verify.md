@@ -15,7 +15,7 @@ npm run cli -- verify <command>
 | `verify project`            | Project setup and links.            |
 | `verify gamedata`           | Assembled `target/gamedata`.        |
 | `verify externs`            | Tracked extern manifest.            |
-| `verify ltx`                | LTX structure and `$scheme` values. |
+| `verify ltx`                | LTX structure and `$schema` values. |
 | `verify particles-packed`   | Packed `particles.xr`.              |
 | `verify particles-unpacked` | Unpacked particle files.            |
 | `verify translations`       | Project translation dictionaries.   |

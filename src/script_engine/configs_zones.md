@@ -19,7 +19,7 @@ scenario-specific anomaly config.
 | `zones/zone_teleport.ltx` and `zones/zone_nogravity.ltx`   | Defines special movement or transition zones.                                                                                 |
 | `zones/zone_burningfuzz.ltx` and `zones/zone_fireball.ltx` | Defines additional anomaly families.                                                                                          |
 | `objects/zone_objects.ltx`                                 | Defines script-level zone objects such as `space_restrictor`, `anomal_zone`, `camp_zone`, `level_changer`, and `script_zone`. |
-| `$scheme/zone.scheme.ltx`                                  | Validates zone fields and base zone fields.                                                                                   |
+| `$schema/zone.schema.ltx`                                  | Validates zone fields and base zone fields.                                                                                   |
 | `scripts/**/anomaly/*.ltx`                                 | Defines scenario-specific composite anomaly configs read by `AnomalyZoneBinder`.                                              |
 
 ## Runtime binding
@@ -41,7 +41,7 @@ X-Ray object type, collision behavior, and native zone behavior.
 
 ## Base zone sections
 
-Most static anomaly sections inherit from `[zone_base]` or a specialized zone parent and use `$scheme = $zone`.
+Most static anomaly sections inherit from `[zone_base]` or a specialized zone parent and use `$schema = $zone`.
 
 Common zone fields include:
 
@@ -99,7 +99,7 @@ When changing zones or anomalies:
 
 - keep `script_binding` aligned with the section's runtime role;
 - do not mix regular field sections with `anomal_zone` composite configs;
-- keep `$scheme = $zone` on sections validated by `zone.scheme.ltx`;
+- keep `$schema = $zone` on sections validated by `zone.schema.ltx`;
 - verify referenced particles, sounds, postprocess names, artifact sections, and waypoint names;
 - check story links and map placement when changing level changers or restrictors;
 - run LTX validation after config or schema changes:

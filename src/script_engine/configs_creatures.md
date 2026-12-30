@@ -15,9 +15,9 @@ settings, perception values, sounds, movement tuning, immunities, and condition 
 | `creatures/actor.ltx`                  | Defines the playable actor section, condition sections, HUD link, hit sounds, movement, and immunities.                                         |
 | `creatures/m_stalker*.ltx`             | Defines stalker, monolith stalker, and zombied stalker creature sections.                                                                       |
 | `creatures/m_*.ltx`                    | Defines monster species such as bloodsucker, boar, burer, chimera, controller, dog, flesh, gigant, poltergeist, pseudodog, snork, and tushkano. |
-| `$scheme/creatures.stalker.scheme.ltx` | Validates actor and stalker config fields.                                                                                                      |
-| `$scheme/creatures.monster.scheme.ltx` | Validates monster config fields.                                                                                                                |
-| `$scheme/creatures.misc.scheme.ltx`    | Validates online/offline group sections used for squad descriptors.                                                                             |
+| `$schema/creatures.stalker.schema.ltx` | Validates actor and stalker config fields.                                                                                                      |
+| `$schema/creatures.monster.schema.ltx` | Validates monster config fields.                                                                                                                |
+| `$schema/creatures.misc.schema.ltx`    | Validates online/offline group sections used for squad descriptors.                                                                             |
 
 ## Runtime binding
 
@@ -36,7 +36,7 @@ logic.
 
 ## Actor sections
 
-The actor config starts at `[actor]` and uses `$scheme = $actor`. It links the runtime binder through
+The actor config starts at `[actor]` and uses `$schema = $actor`. It links the runtime binder through
 `script_binding = bind.actor`.
 
 Actor-related sections cover:
@@ -52,7 +52,7 @@ of bypassing validation in the config.
 
 ## Stalker sections
 
-Stalker configs use `$scheme = $stalker` and describe NPC-level behavior visible to both the X-Ray engine and XRF
+Stalker configs use `$schema = $stalker` and describe NPC-level behavior visible to both the X-Ray engine and XRF
 runtime.
 
 Common stalker fields include:
@@ -82,7 +82,7 @@ parameters, and nearby sections are usually the best source for valid value shap
 
 ## Online/offline groups
 
-`$scheme/creatures.misc.scheme.ltx` validates `online_offline_group` sections. These sections describe squad-style spawn
+`$schema/creatures.misc.schema.ltx` validates `online_offline_group` sections. These sections describe squad-style spawn
 groups and can include fields such as faction, NPC section lists, random NPC pools, target smart terrain, behavior,
 death conditions, and invulnerability.
 
@@ -93,7 +93,7 @@ single creature section.
 
 When changing creature configs:
 
-- keep the `$scheme` marker on sections that validation should check;
+- keep the `$schema` line in sections that validation should check;
 - keep `script_binding` aligned with the engine class and intended runtime binder;
 - update referenced condition, immunities, sound, terrain, movement, and damage sections together;
 - check script configs and smart terrain jobs before assuming behavior belongs in the creature base section;

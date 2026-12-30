@@ -12,7 +12,7 @@ The config chapter is split by the kind of runtime data being edited.
 
 | Page                                                          | Use it for                                                                        |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [Scheme](configs_scheme.md)                                   | How `$scheme/*.scheme.ltx` files validate LTX sections.                           |
+| [Schemas](configs_schema.md)                                  | How `$schema/*.schema.ltx` files validate LTX sections.                           |
 | [Condlists](configs_condlists.md)                             | Conditional expressions used by script configs and scheme switching.              |
 | [Dialogs](configs_dialogs.md)                                 | Dialog XML sources, phrase graphs, and dialog-related config data.                |
 | [Scripts](configs_scripts.md)                                 | Story script configs, scheme sections, effects, conditions, and logic activation. |
@@ -31,7 +31,7 @@ The config chapter is split by the kind of runtime data being edited.
 | `.xml`                 | Copied to `target/gamedata/configs`.                                  |
 | `.ts`                  | Imported by the CLI and rendered to `.ltx` with `renderJsonToLtx`.    |
 | `.tsx`                 | Imported by the CLI and rendered to `.xml` with `renderJsxToXmlText`. |
-| `$scheme/*.scheme.ltx` | Used by `verify-ltx` to validate config shape.                        |
+| `$schema/*.schema.ltx` | Used by `verify ltx` to validate config shape.                        |
 
 Dynamic `.ts` LTX sources must export `create()` or `config`. Dynamic `.tsx` XML sources must export `create()`.
 
@@ -50,7 +50,7 @@ Generated LTX sources can express includes and section inheritance through the h
 
 ## Validation
 
-Run LTX validation after changing config shape, includes, inheritance, or `$scheme` coverage:
+Run LTX validation after changing config shape, includes, inheritance, or `$schema` coverage:
 
 ```powershell
 npm run cli verify ltx

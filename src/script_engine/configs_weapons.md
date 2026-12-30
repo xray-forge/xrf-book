@@ -12,11 +12,12 @@ Important files and folders:
 - `w_*.ltx` for individual weapon sections;
 - `upgrades/*.ltx` for weapon upgrade trees;
 - `weapon_upgrades.ltx` and `upgrades_properties.ltx` for shared upgrade data;
-- `$scheme/weapons.scheme.ltx` for validation coverage.
+- `$schema/weapons.schema.ltx` for validation coverage.
 
 ## Validation schema
 
-Weapon schemas are mostly strict. They model common sections such as:
+The schemas that weapon sections name refuse fields that they do not describe. These are the main ones, with the parents
+that they share:
 
 - `$item_weapon`;
 - `$item_weapon_hud`;
@@ -27,8 +28,8 @@ Weapon schemas are mostly strict. They model common sections such as:
 - `$item_weapon_knife`;
 - `$weapon_mounted`.
 
-If a valid weapon field fails validation, update the narrow matching schema instead of disabling strict validation for
-the whole weapon category.
+If a valid weapon field fails validation, add it to the schema that it belongs to instead of allowing any field with
+`* = any`.
 
 ## Runtime links
 

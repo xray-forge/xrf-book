@@ -19,8 +19,9 @@ Important source areas:
 
 ## Weather sections
 
-The `$weather` schema is strict and includes fields for sky, fog, rain, sun, clouds, wind, water, ambient, thunderbolt,
-and sun shafts. A weather cycle is built from time sections that point the engine at these values.
+The `$weather` schema refuses fields that it does not describe. It includes fields for sky, fog, rain, sun, clouds,
+wind, water, ambient, thunderbolt, and sun shafts. A weather cycle is built from time sections that point the engine at
+these values.
 
 Weather effect sections describe temporary events such as surge, blowout, and psi storm effects. They reference
 particles, sound, wind, and lifetime fields.
